@@ -8,19 +8,21 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
-  <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
-  <div id="auth-screen" class="max-w-md mx-auto pt-16 px-4">
+  <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU -->
+  <div id="auth-screen" class="max-w-md mx-auto pt-14 px-4">
     <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
       <div class="text-center mb-6">
         <h1 class="text-2xl font-bold text-indigo-600">MemoRemind</h1>
         <p class="text-sm text-slate-500 mt-1">Không bao giờ quên những ngày quan trọng</p>
       </div>
 
-      <div class="flex border-b border-slate-200 mb-6">
+      <!-- Tabs Đăng nhập / Đăng ký -->
+      <div id="auth-tabs" class="flex border-b border-slate-200 mb-6">
         <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600">Đăng nhập</button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2 text-sm font-semibold text-slate-400">Đăng ký</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2 text-sm font-semibold text-slate-400">Đăng ký dùng thử</button>
       </div>
 
+      <!-- Form Đăng nhập & Đăng ký -->
       <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
         <div id="name-field" class="hidden">
           <label class="block text-xs font-medium text-slate-600 mb-1">Họ và tên</label>
@@ -31,28 +33,58 @@
           <input type="email" id="email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="email@gmail.com">
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Mật khẩu</label>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-medium text-slate-600">Mật khẩu</label>
+            <button type="button" id="forgot-link" onclick="showResetBox()" class="text-xs text-indigo-600 hover:underline">Quên mật khẩu?</button>
+          </div>
           <input type="password" id="password" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="••••••••">
         </div>
         <button type="submit" id="auth-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg text-sm transition">Đăng nhập</button>
       </form>
+
+      <!-- Khung Tạo mật khẩu mới (Quên mật khẩu) -->
+      <div id="reset-box" class="hidden space-y-4">
+        <h3 class="font-bold text-slate-700 text-sm text-center">Tạo mật khẩu mới</h3>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Nhập Email đã đăng ký</label>
+          <div class="flex gap-2">
+            <input type="email" id="reset-email" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" placeholder="email@gmail.com">
+            <button type="button" id="send-otp-btn" onclick="requestOTP()" class="shrink-0 bg-slate-800 hover:bg-slate-900 text-white text-xs px-3 py-2 rounded-lg">Gửi mã OTP</button>
+          </div>
+        </div>
+        <form onsubmit="submitNewPassword(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Mã OTP 6 số trong Email</label>
+            <input type="text" id="reset-otp" required placeholder="VD: 482910" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Mật khẩu mới</label>
+            <input type="password" id="reset-new-pass" required placeholder="Nhập mật khẩu mới" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+          </div>
+          <button type="submit" id="reset-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg text-sm">Xác nhận tạo mật khẩu mới</button>
+        </form>
+        <button type="button" onclick="hideResetBox()" class="w-full text-xs text-slate-500 hover:text-indigo-600 pt-1">← Quay lại đăng nhập</button>
+      </div>
+
       <p id="auth-msg" class="text-center text-xs text-red-500 mt-4"></p>
     </div>
   </div>
 
   <!-- MÀN HÌNH CHÍNH (DASHBOARD) -->
   <div id="app-screen" class="hidden max-w-4xl mx-auto py-8 px-4">
-    <!-- Header -->
     <div class="flex flex-wrap justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-6 gap-4">
       <div>
         <h2 class="text-lg font-bold text-slate-800">Xin chào, <span id="user-name" class="text-indigo-600"></span></h2>
-        <p class="text-xs text-slate-500">Email nhắc lịch: <span id="user-email"></span> • Gói: <span id="user-plan" class="font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-600"></span></p>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Email: <span id="user-email"></span> • 
+          Gói: <span id="user-plan" class="font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-600"></span> • 
+          Hạn dùng: <span id="user-expiry" class="font-semibold text-slate-700"></span>
+        </p>
       </div>
       <button onclick="logout()" class="text-xs text-slate-500 hover:text-red-600 border border-slate-200 px-3 py-1.5 rounded-lg">Đăng xuất</button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Form Thêm Sự Kiện -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 h-fit">
         <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện mới</h3>
         <form onsubmit="addEvent(event)" class="space-y-3">
@@ -85,7 +117,6 @@
         </form>
       </div>
 
-      <!-- Danh sách sự kiện -->
       <div class="md:col-span-2 space-y-3">
         <div class="flex justify-between items-center">
           <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Danh sách sự kiện (<span id="evt-count">0</span>)</h3>
@@ -99,8 +130,8 @@
   </div>
 
   <script>
-    // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIs7ZVpJyiMyqdt0-ZMVgNbQP_cGV7f4-qyWLXibIxu7nIuFkp0F8R8-adDy52FsyeLg/exec';
+    // DÁN LINK WEB APP GOOGLE APPS SCRIPT MỚI CỦA BẠN VÀO ĐÂY:
+    const SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
 
     let authMode = 'login';
     let currentUser = JSON.parse(localStorage.getItem('memo_user')) || null;
@@ -114,20 +145,33 @@
         document.getElementById('tab-login').className = 'w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600';
         document.getElementById('tab-register').className = 'w-1/2 py-2 text-sm font-semibold text-slate-400';
         document.getElementById('name-field').classList.add('hidden');
+        document.getElementById('forgot-link').classList.remove('hidden');
         document.getElementById('auth-btn').innerText = 'Đăng nhập';
       } else {
         document.getElementById('tab-register').className = 'w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600';
         document.getElementById('tab-login').className = 'w-1/2 py-2 text-sm font-semibold text-slate-400';
         document.getElementById('name-field').classList.remove('hidden');
-        document.getElementById('auth-btn').innerText = 'Tạo tài khoản miễn phí';
+        document.getElementById('forgot-link').classList.add('hidden');
+        document.getElementById('auth-btn').innerText = 'Tạo tài khoản dùng thử (7 ngày)';
       }
     }
 
+    function showResetBox() {
+      document.getElementById('auth-tabs').classList.add('hidden');
+      document.getElementById('auth-form').classList.add('hidden');
+      document.getElementById('reset-box').classList.remove('hidden');
+      document.getElementById('auth-msg').innerText = '';
+    }
+
+    function hideResetBox() {
+      document.getElementById('auth-tabs').classList.remove('hidden');
+      document.getElementById('auth-form').classList.remove('hidden');
+      document.getElementById('reset-box').classList.add('hidden');
+      document.getElementById('auth-msg').innerText = '';
+    }
+
     async function callAPI(payload) {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
       return await res.json();
     }
 
@@ -136,7 +180,7 @@
       const btn = document.getElementById('auth-btn');
       const msg = document.getElementById('auth-msg');
       btn.disabled = true;
-      btn.innerText = 'Đang xử lý...';
+      btn.innerText = 'Đang khởi tạo hệ thống...';
       msg.innerText = '';
 
       const payload = {
@@ -153,14 +197,55 @@
           localStorage.setItem('memo_user', JSON.stringify(currentUser));
           showApp();
         } else {
+          msg.className = 'text-center text-xs text-red-500 mt-4';
           msg.innerText = res.message;
         }
       } catch (err) {
         msg.innerText = 'Lỗi kết nối máy chủ!';
       } finally {
         btn.disabled = false;
-        btn.innerText = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản miễn phí';
+        btn.innerText = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản dùng thử (7 ngày)';
       }
+    }
+
+    async function requestOTP() {
+      const email = document.getElementById('reset-email').value;
+      const msg = document.getElementById('auth-msg');
+      const btn = document.getElementById('send-otp-btn');
+      if (!email) { msg.innerText = 'Vui lòng nhập email!'; return; }
+
+      btn.disabled = true;
+      btn.innerText = 'Đang gửi...';
+      const res = await callAPI({ action: 'requestReset', email });
+      msg.className = res.status === 'success' ? 'text-center text-xs text-emerald-600 mt-4' : 'text-center text-xs text-red-500 mt-4';
+      msg.innerText = res.message;
+      btn.disabled = false;
+      btn.innerText = 'Gửi mã OTP';
+    }
+
+    async function submitNewPassword(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reset-btn');
+      const msg = document.getElementById('auth-msg');
+      btn.disabled = true;
+      btn.innerText = 'Đang cập nhật...';
+
+      const res = await callAPI({
+        action: 'resetPassword',
+        email: document.getElementById('reset-email').value,
+        otp: document.getElementById('reset-otp').value,
+        newPassword: document.getElementById('reset-new-pass').value
+      });
+
+      if (res.status === 'success') {
+        alert(res.message);
+        hideResetBox();
+      } else {
+        msg.className = 'text-center text-xs text-red-500 mt-4';
+        msg.innerText = res.message;
+      }
+      btn.disabled = false;
+      btn.innerText = 'Xác nhận tạo mật khẩu mới';
     }
 
     function showApp() {
@@ -169,6 +254,7 @@
       document.getElementById('user-name').innerText = currentUser.fullName;
       document.getElementById('user-email').innerText = currentUser.email;
       document.getElementById('user-plan').innerText = currentUser.plan;
+      document.getElementById('user-expiry').innerText = currentUser.expiryDate.split('-').reverse().join('/');
       loadEvents();
     }
 
@@ -179,8 +265,7 @@
 
     async function loadEvents() {
       const listEl = document.getElementById('events-list');
-      listEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Đang đồng bộ dữ liệu...</p>';
-
+      listEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Đang đồng bộ từ file riêng của bạn...</p>';
       const res = await callAPI({ action: 'getEvents', email: currentUser.email });
       if (res.status === 'success') {
         document.getElementById('evt-count').innerText = res.events.length;
@@ -201,7 +286,6 @@
         const years = target.getFullYear() - y;
         if (years > 0) milestone = `Mốc ${years} năm`;
       }
-
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
       return { diffDays, milestone };
     }
@@ -209,11 +293,10 @@
     function renderEvents(events) {
       const listEl = document.getElementById('events-list');
       if (events.length === 0) {
-        listEl.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Chưa có sự kiện nào. Hãy thêm sự kiện đầu tiên bên cạnh!</div>';
+        listEl.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Chưa có sự kiện nào trong file dữ liệu riêng của bạn!</div>';
         return;
       }
 
-      // Tính số ngày còn lại và sắp xếp sự kiện gần nhất lên đầu
       const enriched = events.map(ev => ({ ...ev, ...calculateCountdown(ev.eventDate, ev.isYearly) }));
       enriched.sort((a, b) => a.diffDays - b.diffDays);
 
@@ -250,7 +333,7 @@
       btn.disabled = true;
       btn.innerText = 'Đang lưu...';
 
-      const payload = {
+      const res = await callAPI({
         action: 'addEvent',
         email: currentUser.email,
         title: document.getElementById('evt-title').value,
@@ -258,9 +341,7 @@
         eventDate: document.getElementById('evt-date').value,
         isYearly: document.getElementById('evt-yearly').checked,
         note: document.getElementById('evt-note').value
-      };
-
-      const res = await callAPI(payload);
+      });
       alert(res.message);
       if (res.status === 'success') {
         e.target.reset();
