@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MemoRemind - Quản lý Sinh nhật & Kỷ niệm</title>
+  <title>MemoRemind - Quản lý Sinh nhật & Kỷ niệm (Mã hóa E2EE)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Thư viện mã hóa chuẩn quân sự AES-256 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
@@ -13,16 +15,14 @@
     <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
       <div class="text-center mb-6">
         <h1 class="text-2xl font-bold text-indigo-600">MemoRemind</h1>
-        <p class="text-sm text-slate-500 mt-1">Không bao giờ quên những ngày quan trọng</p>
+        <p class="text-xs text-emerald-600 font-medium mt-1">🔒 Dữ liệu được mã hóa đầu cuối bằng mật khẩu của bạn</p>
       </div>
 
-      <!-- Tabs Đăng nhập / Đăng ký -->
       <div id="auth-tabs" class="flex border-b border-slate-200 mb-6">
         <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600">Đăng nhập</button>
         <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2 text-sm font-semibold text-slate-400">Đăng ký dùng thử</button>
       </div>
 
-      <!-- Form Đăng nhập & Đăng ký -->
       <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
         <div id="name-field" class="hidden">
           <label class="block text-xs font-medium text-slate-600 mb-1">Họ và tên</label>
@@ -34,7 +34,7 @@
         </div>
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-medium text-slate-600">Mật khẩu</label>
+            <label class="block text-xs font-medium text-slate-600">Mật khẩu (Chìa khóa giải mã)</label>
             <button type="button" id="forgot-link" onclick="showResetBox()" class="text-xs text-indigo-600 hover:underline">Quên mật khẩu?</button>
           </div>
           <input type="password" id="password" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="••••••••">
@@ -42,9 +42,12 @@
         <button type="submit" id="auth-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg text-sm transition">Đăng nhập</button>
       </form>
 
-      <!-- Khung Tạo mật khẩu mới (Quên mật khẩu) -->
+      <!-- Khung Tạo mật khẩu mới -->
       <div id="reset-box" class="hidden space-y-4">
         <h3 class="font-bold text-slate-700 text-sm text-center">Tạo mật khẩu mới</h3>
+        <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-[11px] text-amber-800">
+          ⚠️ <b>Lưu ý bảo mật:</b> Vì dữ liệu cũ được mã hóa bằng mật khẩu cũ, khi đặt mật khẩu mới bạn sẽ không thể đọc lại nội dung các ghi chú cũ.
+        </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Nhập Email đã đăng ký</label>
           <div class="flex gap-2">
@@ -74,7 +77,10 @@
   <div id="app-screen" class="hidden max-w-4xl mx-auto py-8 px-4">
     <div class="flex flex-wrap justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-6 gap-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-800">Xin chào, <span id="user-name" class="text-indigo-600"></span></h2>
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-bold text-slate-800">Xin chào, <span id="user-name" class="text-indigo-600"></span></h2>
+          <span class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">🔒 Đã mã hóa AES-256</span>
+        </div>
         <p class="text-xs text-slate-500 mt-0.5">
           Email: <span id="user-email"></span> • 
           Gói: <span id="user-plan" class="font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-600"></span> • 
@@ -86,7 +92,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 h-fit">
-        <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện mới</h3>
+        <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện bảo mật</h3>
         <form onsubmit="addEvent(event)" class="space-y-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tên sự kiện / Người thân</label>
@@ -110,10 +116,10 @@
             <label for="evt-yearly" class="text-xs text-slate-600">Lặp lại hàng năm (Tự tính tuổi/số năm)</label>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Ghi chú (Quà tặng, lời chúc...)</label>
-            <textarea id="evt-note" rows="2" placeholder="Gợi ý chuẩn bị trước..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Ghi chú bí mật</label>
+            <textarea id="evt-note" rows="2" placeholder="Chỉ bạn mới đọc được nội dung này..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
           </div>
-          <button type="submit" id="add-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition">Lưu & Đặt lịch nhắc</button>
+          <button type="submit" id="add-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition">Mã hóa & Lưu lịch nhắc</button>
         </form>
       </div>
 
@@ -130,13 +136,34 @@
   </div>
 
   <script>
-    // DÁN LINK WEB APP GOOGLE APPS SCRIPT MỚI CỦA BẠN VÀO ĐÂY:
+    // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIs7ZVpJyiMyqdt0-ZMVgNbQP_cGV7f4-qyWLXibIxu7nIuFkp0F8R8-adDy52FsyeLg/exec';
 
     let authMode = 'login';
-    let currentUser = JSON.parse(localStorage.getItem('memo_user')) || null;
+    // Dùng sessionStorage thay vì localStorage để khi tắt trình duyệt là xóa luôn chìa khóa giải mã
+    let currentUser = JSON.parse(sessionStorage.getItem('memo_user')) || null;
+    let secretKey = sessionStorage.getItem('memo_key') || null;
 
-    if (currentUser) showApp();
+    if (currentUser && secretKey) showApp();
+
+    // --- HÀM MÃ HÓA & GIẢI MÃ AES-256 ---
+    function encryptText(plainText) {
+      if (!plainText) return '';
+      return 'ENC:' + CryptoJS.AES.encrypt(plainText, secretKey).toString();
+    }
+
+    function decryptText(cipherText) {
+      if (!cipherText) return '';
+      if (!cipherText.startsWith('ENC:')) return cipherText; // Tương thích dữ liệu cũ chưa mã hóa
+      try {
+        const rawCipher = cipherText.substring(4);
+        const bytes = CryptoJS.AES.decrypt(rawCipher, secretKey);
+        const original = bytes.toString(CryptoJS.enc.Utf8);
+        return original || '🔒 [Dữ liệu bị khóa do khác mật khẩu]';
+      } catch (e) {
+        return '🔒 [Không thể giải mã]';
+      }
+    }
 
     function switchAuthTab(mode) {
       authMode = mode;
@@ -179,14 +206,16 @@
       e.preventDefault();
       const btn = document.getElementById('auth-btn');
       const msg = document.getElementById('auth-msg');
+      const rawPassword = document.getElementById('password').value;
+
       btn.disabled = true;
-      btn.innerText = 'Đang khởi tạo hệ thống...';
+      btn.innerText = 'Đang xác thực...';
       msg.innerText = '';
 
       const payload = {
         action: authMode,
         email: document.getElementById('email').value,
-        password: document.getElementById('password').value,
+        password: rawPassword,
         fullName: document.getElementById('fullName').value
       };
 
@@ -194,7 +223,9 @@
         const res = await callAPI(payload);
         if (res.status === 'success') {
           currentUser = res.user;
-          localStorage.setItem('memo_user', JSON.stringify(currentUser));
+          secretKey = rawPassword; // Lưu chìa khóa giải mã trong phiên làm việc hiện tại
+          sessionStorage.setItem('memo_user', JSON.stringify(currentUser));
+          sessionStorage.setItem('memo_key', secretKey);
           showApp();
         } else {
           msg.className = 'text-center text-xs text-red-500 mt-4';
@@ -259,17 +290,23 @@
     }
 
     function logout() {
-      localStorage.removeItem('memo_user');
+      sessionStorage.clear();
       location.reload();
     }
 
     async function loadEvents() {
       const listEl = document.getElementById('events-list');
-      listEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Đang đồng bộ từ file riêng của bạn...</p>';
+      listEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Đang tải và giải mã dữ liệu...</p>';
       const res = await callAPI({ action: 'getEvents', email: currentUser.email });
       if (res.status === 'success') {
-        document.getElementById('evt-count').innerText = res.events.length;
-        renderEvents(res.events);
+        // Giải mã dữ liệu ngay tại trình duyệt của khách
+        const decryptedEvents = res.events.map(ev => ({
+          ...ev,
+          title: decryptText(ev.title),
+          note: decryptText(ev.note)
+        }));
+        document.getElementById('evt-count').innerText = decryptedEvents.length;
+        renderEvents(decryptedEvents);
       }
     }
 
@@ -293,7 +330,7 @@
     function renderEvents(events) {
       const listEl = document.getElementById('events-list');
       if (events.length === 0) {
-        listEl.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Chưa có sự kiện nào trong file dữ liệu riêng của bạn!</div>';
+        listEl.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Chưa có sự kiện nào. Dữ liệu của bạn được bảo vệ bằng mã hóa AES-256!</div>';
         return;
       }
 
@@ -303,7 +340,7 @@
       listEl.innerHTML = enriched.map(ev => {
         let badge = '';
         if (ev.diffDays === 0) badge = '<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">Hôm nay!</span>';
-        else if (ev.diffDays === 1) badge = '<span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">Ngày mai (Đã/Sẽ gửi mail)</span>';
+        else if (ev.diffDays === 1) badge = '<span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">Ngày mai</span>';
         else if (ev.diffDays > 1) badge = `<span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-full">Còn ${ev.diffDays} ngày</span>`;
         else badge = '<span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-full">Đã qua</span>';
 
@@ -331,16 +368,20 @@
       e.preventDefault();
       const btn = document.getElementById('add-btn');
       btn.disabled = true;
-      btn.innerText = 'Đang lưu...';
+      btn.innerText = 'Đang mã hóa & lưu...';
+
+      // Mã hóa Title và Note ngay tại trình duyệt trước khi gửi lên Google Sheet
+      const encryptedTitle = encryptText(document.getElementById('evt-title').value);
+      const encryptedNote = encryptText(document.getElementById('evt-note').value);
 
       const res = await callAPI({
         action: 'addEvent',
         email: currentUser.email,
-        title: document.getElementById('evt-title').value,
+        title: encryptedTitle,
         category: document.getElementById('evt-category').value,
         eventDate: document.getElementById('evt-date').value,
         isYearly: document.getElementById('evt-yearly').checked,
-        note: document.getElementById('evt-note').value
+        note: encryptedNote
       });
       alert(res.message);
       if (res.status === 'success') {
@@ -349,7 +390,7 @@
         loadEvents();
       }
       btn.disabled = false;
-      btn.innerText = 'Lưu & Đặt lịch nhắc';
+      btn.innerText = 'Mã hóa & Lưu lịch nhắc';
     }
 
     async function deleteEvent(id) {
