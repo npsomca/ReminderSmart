@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Chính sách quyền riêng tư của MemoRemind">
+  <meta name="description" content="Privacy Policy | MemoRemind">
   <title>Chính sách quyền riêng tư | MemoRemind</title>
   <style>
     :root {
@@ -25,24 +25,47 @@
     header {
       background: linear-gradient(120deg, #0a655c, #124b75);
       color: white;
-      padding: 36px 20px;
+      padding: 32px 20px 38px;
     }
     header .wrap, main, footer {
       max-width: 900px;
       margin: auto;
     }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     header a {
       color: white;
       text-decoration: none;
-      font-weight: 750;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .lang-select {
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option {
+      background: #124b75;
+      color: white;
     }
     h1 {
       font-size: clamp(26px, 5vw, 38px);
       line-height: 1.25;
-      margin: 20px 0 8px;
+      margin: 22px 0 8px;
     }
     header p {
-      opacity: .9;
+      opacity: .92;
       margin: 0;
     }
     main {
@@ -68,10 +91,6 @@
     }
     li { margin: 5px 0; }
     a { color: #076e8d; }
-    a:focus-visible {
-      outline: 3px solid #e5a83b;
-      outline-offset: 3px;
-    }
     footer {
       padding: 0 18px 35px;
       color: var(--muted);
@@ -85,103 +104,265 @@
       padding: 4px 12px;
       font-weight: 650;
       font-size: 13px;
+      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <a href="index.html" aria-label="Về trang chủ MemoRemind">← MemoRemind</a>
-      <h1>Chính sách quyền riêng tư</h1>
-      <p>Chúng tôi tôn trọng những kỷ niệm và thông tin cá nhân của bạn.</p>
+      <div class="top-bar">
+        <a href="index.html" id="back-link">← MemoRemind</a>
+        <select id="lang-switcher" class="lang-select" onchange="setPrivacyLang(this.value)">
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+      <h1 id="page-heading">Chính sách quyền riêng tư</h1>
+      <p id="page-sub">Chúng tôi tôn trọng những kỷ niệm và thông tin cá nhân của bạn.</p>
     </div>
   </header>
 
-  <main>
-    <div class="intro">
-      <span class="tag">MemoRemind · Quyền riêng tư</span>
-      <p><strong>Ngày hiệu lực:</strong> 16/12/2026</p>
-      <p><strong>Đơn vị vận hành:</strong> MemoRemind</p>
-      <p>Chính sách này giải thích những dữ liệu MemoRemind thu thập, mục đích sử dụng, cách lưu trữ và bảo vệ, cũng như cách bạn liên hệ để thực hiện quyền đối với dữ liệu cá nhân.</p>
-    </div>
-
-    <section>
-      <h2>1. Phạm vi áp dụng</h2>
-      <p>Chính sách áp dụng cho người truy cập và sử dụng dịch vụ nhắc lịch MemoRemind, bao gồm đăng ký tài khoản, quản lý sự kiện và nhận thông báo qua email.</p>
-    </section>
-
-    <section>
-      <h2>2. Dữ liệu chúng tôi xử lý</h2>
-      <ul>
-        <li><strong>Thông tin tài khoản:</strong> địa chỉ email, họ tên, ngôn ngữ hiển thị, thông tin gói dịch vụ, ngày tạo và ngày hết hạn tài khoản.</li>
-        <li><strong>Thông tin xác thực:</strong> giá trị băm mật khẩu (SHA-256), mã OTP tạm thời để xử lý yêu cầu đặt lại mật khẩu.</li>
-        <li><strong>Dữ liệu sự kiện:</strong> mã sự kiện, ngày, danh mục, tùy chọn lặp lại và nội dung tên sự kiện/ghi chú do bạn nhập.</li>
-        <li><strong>Dữ liệu vận hành:</strong> trạng thái gửi nhắc lịch và nhật ký kỹ thuật cần thiết để duy trì, khắc phục lỗi và bảo vệ dịch vụ.</li>
-      </ul>
-      <p>Chúng tôi không yêu cầu bạn nhập thông tin nhạy cảm không cần thiết cho chức năng nhắc lịch.</p>
-    </section>
-
-    <section>
-      <h2>3. Mục đích sử dụng</h2>
-      <ul>
-        <li>Tạo và quản lý tài khoản, xác thực đăng nhập và hỗ trợ khôi phục mật khẩu.</li>
-        <li>Lưu trữ và hiển thị các sự kiện do bạn tạo.</li>
-        <li>Gửi email nhắc lịch và thông báo cần thiết liên quan đến tài khoản.</li>
-        <li>Vận hành, xử lý sự cố, ngăn ngừa truy cập trái phép và cải thiện độ tin cậy của dịch vụ.</li>
-        <li>Thực hiện nghĩa vụ pháp lý nếu có.</li>
-      </ul>
-      <p>Chúng tôi không sử dụng danh sách email khách hàng để bán, cho thuê hoặc cung cấp cho bên thứ ba nhằm mục đích quảng cáo.</p>
-    </section>
-
-    <section>
-      <h2>4. Bảo vệ mật khẩu và nội dung sự kiện</h2>
-      <p>Mật khẩu được lưu dưới dạng giá trị băm một chiều thay vì văn bản rõ. Nội dung chi tiết của sự kiện (tên sự kiện và ghi chú bí mật) được mã hóa đầu cuối bằng chuẩn AES-256 ngay tại trình duyệt bằng chính mật khẩu của bạn trước khi truyền và lưu trữ.</p>
-      <p><strong>Lưu ý minh bạch:</strong> email, họ tên, ngày và danh mục sự kiện được lưu ở dạng đọc được để hệ thống tự động tính toán đếm ngược và gửi email nhắc lịch đúng hẹn. Khi đặt lại mật khẩu mới qua chức năng quên mật khẩu, các nội dung đã mã hóa bằng mật khẩu cũ sẽ không thể giải mã lại.</p>
-    </section>
-
-    <section>
-      <h2>5. Email nhắc lịch</h2>
-      <p>Khi tạo sự kiện, MemoRemind sử dụng địa chỉ email đăng ký để gửi thông báo trước 1 ngày. Vì tên sự kiện và ghi chú được mã hóa đầu cuối trên thiết bị của bạn, email nhắc lịch sẽ hiển thị thông tin tổng quát (ngày gốc, phân loại, số năm kỷ niệm) mà không làm lộ nội dung bí mật ra ngoài đường truyền thư điện tử.</p>
-      <p>Bạn có thể chủ động xóa từng sự kiện trực tiếp trên ứng dụng hoặc liên hệ email hỗ trợ để ngưng nhận thông báo. Việc gửi email có thể chịu ảnh hưởng bởi bộ lọc thư rác của nhà cung cấp dịch vụ email.</p>
-    </section>
-
-    <section>
-      <h2>6. Nhà cung cấp hạ tầng</h2>
-      <p>MemoRemind hiện sử dụng các dịch vụ kỹ thuật như <strong>Google Sheets, Google Apps Script, Gmail</strong> để xử lý, lưu trữ dữ liệu tách biệt theo từng tài khoản và gửi thông báo, cùng <strong>Vercel</strong> để cung cấp giao diện website. Dữ liệu được xử lý trên hạ tầng của các nhà cung cấp này theo cấu hình bảo mật dịch vụ và điều khoản áp dụng.</p>
-      <p>Chúng tôi không bán hoặc chia sẻ danh sách email với đối tác quảng cáo. Việc sử dụng nhà cung cấp hạ tầng để vận hành dịch vụ không đồng nghĩa với việc bán dữ liệu cho mục đích quảng cáo.</p>
-    </section>
-
-    <section>
-      <h2>7. Thời gian lưu giữ</h2>
-      <p>Dữ liệu tài khoản và sự kiện được lưu trữ trong suốt thời gian tài khoản còn hoạt động để duy trì dịch vụ nhắc lịch. Khi bạn chủ động xóa sự kiện trên giao diện ứng dụng, bản ghi đó sẽ bị xóa ngay lập tức khỏi tệp dữ liệu của bạn. Đối với yêu cầu hủy hoàn toàn tài khoản, toàn bộ dữ liệu liên quan sẽ được xóa vĩnh viễn trong vòng 7 ngày làm việc kể từ khi xác nhận yêu cầu.</p>
-    </section>
-
-    <section>
-      <h2>8. Quyền và yêu cầu của người dùng</h2>
-      <p>Bạn có thể liên hệ để yêu cầu được biết về việc xử lý dữ liệu, truy cập, chỉnh sửa, xuất dữ liệu hoặc yêu cầu xóa toàn bộ tài khoản theo quy định áp dụng. Các yêu cầu liên quan đến dữ liệu cá nhân cần được gửi từ chính địa chỉ email đã đăng ký để xác minh chủ tài khoản.</p>
-      <p><strong>Kênh tiếp nhận:</strong> memoremind.support@gmail.com. <strong>Thời gian phản hồi dự kiến:</strong> Trong vòng 48 giờ làm việc.</p>
-    </section>
-
-    <section>
-      <h2>9. An toàn thông tin</h2>
-      <p>Chúng tôi áp dụng các biện pháp kỹ thuật và quản lý phù hợp (mã hóa AES-256 phía client, băm mật khẩu, tách biệt tệp dữ liệu từng người dùng và xác thực đa lớp cho tài khoản quản trị) để hạn chế truy cập trái phép, mất mát hoặc thay đổi dữ liệu. Tuy nhiên, không có hệ thống trực tuyến nào bảo đảm an toàn tuyệt đối; khi phát hiện vấn đề an ninh có ảnh hưởng đến dữ liệu cá nhân, chúng tôi sẽ xử lý và thông báo kịp thời tới người dùng.</p>
-    </section>
-
-    <section>
-      <h2>10. Thay đổi chính sách</h2>
-      <p>Chúng tôi có thể cập nhật chính sách khi dịch vụ hoặc yêu cầu pháp lý thay đổi. Phiên bản mới sẽ được công bố tại trang này kèm ngày hiệu lực cập nhật; các thay đổi quan trọng sẽ được thông báo qua email hoặc trực tiếp trên giao diện ứng dụng.</p>
-    </section>
-
-    <section>
-      <h2>11. Liên hệ</h2>
-      <p><strong>Đơn vị vận hành:</strong> MemoRemind</p>
-      <p><strong>Email hỗ trợ:</strong> memoremind.support@gmail.com</p>
-      <p><strong>Điện thoại liên hệ:</strong> 0877876441</p>
-    </section>
-  </main>
+  <main id="policy-content"></main>
 
   <footer>
-    © 2026 MemoRemind · <a href="index.html">Quay về trang chủ</a>
+    © 2026 MemoRemind · <a href="index.html" id="footer-home">Quay về trang chủ</a>
   </footer>
+
+  <script>
+    const PRIVACY_DATA = {
+      vi: {
+        title: 'Chính sách quyền riêng tư | MemoRemind',
+        heading: 'Chính sách quyền riêng tư',
+        sub: 'Chúng tôi tôn trọng những kỷ niệm và thông tin cá nhân của bạn.',
+        home: 'Quay về trang chủ',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · Quyền riêng tư</span>
+            <p><strong>Ngày hiệu lực:</strong> 16/12/2026</p>
+            <p><strong>Đơn vị vận hành:</strong> MemoRemind</p>
+            <p>Chính sách này giải thích những dữ liệu MemoRemind thu thập, mục đích sử dụng, cách lưu trữ và bảo vệ, cũng như cách bạn liên hệ để thực hiện quyền đối với dữ liệu cá nhân.</p>
+          </div>
+          <section><h2>1. Phạm vi áp dụng</h2><p>Chính sách áp dụng cho người truy cập và sử dụng dịch vụ nhắc lịch MemoRemind, bao gồm đăng ký tài khoản, quản lý sự kiện và nhận thông báo qua email.</p></section>
+          <section><h2>2. Dữ liệu chúng tôi xử lý</h2><ul>
+            <li><strong>Thông tin tài khoản:</strong> địa chỉ email, họ tên, ngôn ngữ hiển thị, thông tin gói dịch vụ, ngày tạo và ngày hết hạn tài khoản.</li>
+            <li><strong>Thông tin xác thực:</strong> giá trị băm mật khẩu (SHA-256), mã OTP tạm thời để xử lý yêu cầu đặt lại mật khẩu.</li>
+            <li><strong>Dữ liệu sự kiện:</strong> mã sự kiện, ngày, danh mục, tùy chọn lặp lại và nội dung tên sự kiện/ghi chú do bạn nhập.</li>
+            <li><strong>Dữ liệu vận hành:</strong> trạng thái gửi nhắc lịch và nhật ký kỹ thuật cần thiết để duy trì và bảo vệ dịch vụ.</li>
+          </ul><p>Chúng tôi không yêu cầu bạn nhập thông tin nhạy cảm không cần thiết cho chức năng nhắc lịch.</p></section>
+          <section><h2>3. Mục đích sử dụng</h2><ul>
+            <li>Tạo và quản lý tài khoản, xác thực đăng nhập và hỗ trợ khôi phục mật khẩu.</li>
+            <li>Lưu trữ và hiển thị các sự kiện do bạn tạo.</li>
+            <li>Gửi email nhắc lịch và thông báo cần thiết liên quan đến tài khoản.</li>
+            <li>Vận hành, xử lý sự cố, ngăn ngừa truy cập trái phép và cải thiện độ tin cậy của dịch vụ.</li>
+          </ul><p>Chúng tôi không bán, cho thuê hoặc cung cấp danh sách email khách hàng cho bên thứ ba nhằm mục đích quảng cáo.</p></section>
+          <section><h2>4. Bảo vệ mật khẩu và nội dung sự kiện</h2><p>Mật khẩu được lưu dưới dạng giá trị băm một chiều thay vì văn bản rõ. Nội dung chi tiết của sự kiện (tên sự kiện và ghi chú bí mật) được mã hóa đầu cuối bằng chuẩn AES-256 ngay tại trình duyệt bằng chính mật khẩu của bạn trước khi truyền và lưu trữ.</p><p><strong>Lưu ý minh bạch:</strong> email, họ tên, ngày và danh mục sự kiện được lưu ở dạng đọc được để hệ thống tự động tính toán đếm ngược và gửi email nhắc lịch đúng hẹn. Khi đặt lại mật khẩu mới qua chức năng quên mật khẩu, các nội dung đã mã hóa bằng mật khẩu cũ sẽ không thể giải mã lại.</p></section>
+          <section><h2>5. Email nhắc lịch</h2><p>Khi tạo sự kiện, MemoRemind sử dụng địa chỉ email đăng ký để gửi thông báo trước 1 ngày. Vì tên sự kiện và ghi chú được mã hóa đầu cuối trên thiết bị của bạn, email nhắc lịch chỉ hiển thị thông tin tổng quát mà không làm lộ nội dung bí mật ra ngoài.</p><p>Bạn có thể chủ động xóa từng sự kiện trực tiếp trên ứng dụng hoặc liên hệ email hỗ trợ để ngưng nhận thông báo.</p></section>
+          <section><h2>6. Nhà cung cấp hạ tầng</h2><p>MemoRemind sử dụng các dịch vụ kỹ thuật gồm <strong>Google Sheets, Google Apps Script, Gmail</strong> để xử lý/lưu trữ dữ liệu tách biệt theo từng tài khoản và gửi thông báo, cùng <strong>Vercel</strong> để cung cấp giao diện website.</p></section>
+          <section><h2>7. Thời gian lưu giữ</h2><p>Dữ liệu tài khoản và sự kiện được lưu trữ trong suốt thời gian tài khoản còn hoạt động. Khi bạn xóa sự kiện trên ứng dụng, bản ghi sẽ bị xóa ngay lập tức. Đối với yêu cầu hủy hoàn toàn tài khoản, dữ liệu sẽ được xóa vĩnh viễn trong vòng 7 ngày làm việc.</p></section>
+          <section><h2>8. Quyền và yêu cầu của người dùng</h2><p>Bạn có thể yêu cầu truy cập, chỉnh sửa, xuất dữ liệu hoặc xóa toàn bộ tài khoản bằng cách gửi email từ chính địa chỉ đã đăng ký.</p><p><strong>Kênh tiếp nhận:</strong> memoremind.support@gmail.com · <strong>Thời gian phản hồi:</strong> Trong vòng 48 giờ làm việc.</p></section>
+          <section><h2>9. An toàn thông tin</h2><p>Chúng tôi áp dụng mã hóa AES-256 phía client, băm mật khẩu và tách biệt tệp dữ liệu từng người dùng để hạn chế truy cập trái phép. Khi phát hiện vấn đề an ninh ảnh hưởng đến dữ liệu cá nhân, chúng tôi sẽ xử lý và thông báo kịp thời.</p></section>
+          <section><h2>10. Thay đổi chính sách</h2><p>Chúng tôi có thể cập nhật chính sách khi dịch vụ thay đổi. Phiên bản mới sẽ được công bố tại trang này kèm ngày hiệu lực cập nhật.</p></section>
+          <section><h2>11. Liên hệ</h2><p><strong>Đơn vị vận hành:</strong> MemoRemind</p><p><strong>Email hỗ trợ:</strong> memoremind.support@gmail.com</p><p><strong>Điện thoại liên hệ:</strong> 0877876441</p></section>
+        `
+      },
+      en: {
+        title: 'Privacy Policy | MemoRemind',
+        heading: 'Privacy Policy',
+        sub: 'We respect your memories and personal information.',
+        home: 'Back to Home',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · Privacy</span>
+            <p><strong>Effective Date:</strong> December 16, 2026</p>
+            <p><strong>Operator:</strong> MemoRemind</p>
+            <p>This policy explains what data MemoRemind collects, how we use, store, and protect it, and how you can contact us to exercise your data rights.</p>
+          </div>
+          <section><h2>1. Scope</h2><p>This policy applies to visitors and users of the MemoRemind reminder service, including account registration, event management, and email notifications.</p></section>
+          <section><h2>2. Data We Process</h2><ul>
+            <li><strong>Account Information:</strong> email address, full name, display language, subscription plan, creation date, and expiration date.</li>
+            <li><strong>Authentication Data:</strong> one-way password hash (SHA-256) and temporary OTP codes for password resets.</li>
+            <li><strong>Event Data:</strong> event ID, date, category, yearly recurrence setting, and encrypted event titles/notes entered by you.</li>
+            <li><strong>Operational Data:</strong> reminder delivery status and essential technical logs to maintain and secure the service.</li>
+          </ul><p>We do not require sensitive personal information unnecessary for reminder functionality.</p></section>
+          <section><h2>3. Purpose of Use</h2><ul>
+            <li>Create and manage accounts, authenticate logins, and assist with password recovery.</li>
+            <li>Store and display your scheduled events.</li>
+            <li>Send reminder emails and essential account-related notifications.</li>
+            <li>Operate, troubleshoot, prevent unauthorized access, and improve service reliability.</li>
+          </ul><p>We never sell, rent, or share customer email lists with third parties for advertising purposes.</p></section>
+          <section><h2>4. Password & Event Content Protection</h2><p>Passwords are stored as one-way cryptographic hashes rather than plain text. Detailed event content (event titles and secret notes) is end-to-end encrypted using AES-256 directly in your browser with your personal password before transmission and storage.</p><p><strong>Transparency Notice:</strong> Email, full name, event dates, and categories are stored in readable form so the system can calculate countdowns and send timely email reminders. If you reset your password via "Forgot Password," content previously encrypted with your old password cannot be decrypted.</p></section>
+          <section><h2>5. Reminder Emails</h2><p>MemoRemind uses your registered email to send notifications 1 day before an event. Because titles and notes are end-to-end encrypted on your device, reminder emails display general event metadata without exposing secret notes over email.</p><p>You may delete individual events anytime in the app or contact support to stop notifications.</p></section>
+          <section><h2>6. Infrastructure Providers</h2><p>MemoRemind utilizes <strong>Google Sheets, Google Apps Script, and Gmail</strong> to process/store isolated per-user data and deliver reminders, alongside <strong>Vercel</strong> for web hosting.</p></section>
+          <section><h2>7. Data Retention</h2><p>Account and event data are retained while your account remains active. Deleting an event in the app removes it immediately. Upon full account deletion request, all associated data will be permanently erased within 7 business days.</p></section>
+          <section><h2>8. User Rights & Requests</h2><p>You may request access, correction, export, or deletion of your account data by emailing us from your registered email address.</p><p><strong>Contact Channel:</strong> memoremind.support@gmail.com · <strong>Response Time:</strong> Within 48 business hours.</p></section>
+          <section><h2>9. Information Security</h2><p>We implement client-side AES-256 encryption, password hashing, and isolated per-user data files to prevent unauthorized access. In the event of a security issue affecting personal data, we will act promptly and notify affected users.</p></section>
+          <section><h2>10. Policy Updates</h2><p>We may update this policy as our service or legal requirements evolve. Updated versions will be posted on this page with a revised effective date.</p></section>
+          <section><h2>11. Contact Us</h2><p><strong>Operator:</strong> MemoRemind</p><p><strong>Support Email:</strong> memoremind.support@gmail.com</p><p><strong>Phone:</strong> +84 877 876 441</p></section>
+        `
+      },
+      fr: {
+        title: 'Politique de confidentialité | MemoRemind',
+        heading: 'Politique de confidentialité',
+        sub: 'Nous respectons vos souvenirs et vos informations personnelles.',
+        home: 'Retour à l’accueil',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · Confidentialité</span>
+            <p><strong>Date d’effet :</strong> 16/12/2026</p>
+            <p><strong>Exploitant :</strong> MemoRemind</p>
+            <p>Cette politique explique quelles données MemoRemind collecte, comment nous les utilisons, stockons et protégeons, ainsi que vos droits sur vos données personnelles.</p>
+          </div>
+          <section><h2>1. Champ d’application</h2><p>Cette politique s’applique aux utilisateurs du service MemoRemind, y compris l’inscription, la gestion des événements et les notifications par e-mail.</p></section>
+          <section><h2>2. Données traitées</h2><ul>
+            <li><strong>Données de compte :</strong> adresse e-mail, nom complet, langue d’affichage, forfait, dates de création et d’expiration.</li>
+            <li><strong>Données d’authentification :</strong> empreinte cryptographique du mot de passe (SHA-256) et code OTP temporaire.</li>
+            <li><strong>Données d’événements :</strong> identifiant, date, catégorie, récurrence annuelle et titres/notes chiffrés.</li>
+            <li><strong>Données techniques :</strong> statut d’envoi des rappels et journaux techniques nécessaires à la sécurité du service.</li>
+          </ul></section>
+          <section><h2>3. Finalités du traitement</h2><ul>
+            <li>Créer et gérer les comptes, authentifier les connexions et réinitialiser les mots de passe.</li>
+            <li>Stocker et afficher vos événements et envoyer les rappels par e-mail.</li>
+            <li>Assurer la maintenance et la sécurité du service.</li>
+          </ul><p>Nous ne vendons ni ne louons jamais vos adresses e-mail à des tiers à des fins publicitaires.</p></section>
+          <section><h2>4. Protection des mots de passe et événements</h2><p>Les mots de passe sont hachés de manière irréversible. Les titres et notes secrètes sont chiffrés de bout en bout (AES-256) dans votre navigateur avec votre propre mot de passe.</p><p><strong>Transparence :</strong> L’e-mail, le nom, les dates et catégories sont conservés en clair pour calculer les comptes à rebours et envoyer les rappels. En cas de réinitialisation du mot de passe oublié, les anciens contenus chiffrés ne pourront plus être déchiffrés.</p></section>
+          <section><h2>5. E-mails de rappel</h2><p>Les rappels sont envoyés 1 jour avant chaque événement avec des informations générales afin de préserver la confidentialité de vos notes chiffrées.</p></section>
+          <section><h2>6. Sous-traitants techniques</h2><p>MemoRemind s’appuie sur <strong>Google Sheets, Google Apps Script, Gmail</strong> pour le stockage isolé et l’envoi d’e-mails, ainsi que <strong>Vercel</strong> pour l’hébergement web.</p></section>
+          <section><h2>7. Durée de conservation</h2><p>Les données sont conservées tant que le compte est actif. La suppression d’un événement est immédiate ; la suppression complète du compte est effectuée sous 7 jours ouvrés.</p></section>
+          <section><h2>8. Vos droits</h2><p>Vous pouvez demander l’accès, la modification ou la suppression de vos données via votre adresse e-mail enregistrée.</p><p><strong>Contact :</strong> memoremind.support@gmail.com · <strong>Délai de réponse :</strong> Sous 48 heures ouvrées.</p></section>
+          <section><h2>9. Sécurité</h2><p>Nous appliquons le chiffrement client AES-256 et l’isolation des fichiers utilisateurs pour protéger vos données.</p></section>
+          <section><h2>10. Modifications</h2><p>Toute mise à jour de cette politique sera publiée sur cette page avec sa nouvelle date d’effet.</p></section>
+          <section><h2>11. Contact</h2><p><strong>Exploitant :</strong> MemoRemind · <strong>E-mail :</strong> memoremind.support@gmail.com · <strong>Tél :</strong> +84 877 876 441</p></section>
+        `
+      },
+      zh: {
+        title: '隐私政策 | MemoRemind',
+        heading: '隐私政策',
+        sub: '我们尊重您的珍贵记忆与个人隐私。',
+        home: '返回首页',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · 隐私保护</span>
+            <p><strong>生效日期：</strong> 2026年12月16日</p>
+            <p><strong>运营方：</strong> MemoRemind</p>
+            <p>本隐私政策说明 MemoRemind 收集哪些数据、如何使用与保护这些数据，以及您如何行使个人数据权利。</p>
+          </div>
+          <section><h2>1. 适用范围</h2><p>本政策适用于访问和使用 MemoRemind 纪念日提醒服务的所有用户，包括账户注册、事件管理及邮件提醒功能。</p></section>
+          <section><h2>2. 我们处理的数据</h2><ul>
+            <li><strong>账户信息：</strong> 电子邮箱、姓名、界面语言、套餐类型、创建及到期日期。</li>
+            <li><strong>验证信息：</strong> 单向哈希密码（SHA-256）及重置密码所需的临时验证码（OTP）。</li>
+            <li><strong>事件数据：</strong> 事件编号、日期、分类、每年重复设置以及您输入的加密事件名称和私密备注。</li>
+            <li><strong>运行日志：</strong> 提醒发送状态及维护系统安全所需的技术日志。</li>
+          </ul></section>
+          <section><h2>3. 数据用途</h2><ul>
+            <li>创建和管理账户、验证登录及协助找回密码。</li>
+            <li>存储并展示您的日程事件，按时发送邮件提醒。</li>
+            <li>保障服务稳定运行并防止未授权访问。</li>
+          </ul><p>我们绝不向任何第三方出售、出租或共享客户邮箱列表用于广告用途。</p></section>
+          <section><h2>4. 密码与事件内容保护</h2><p>密码均采用单向哈希存储。事件名称与私密备注在您的浏览器本地通过个人密码进行 <strong>AES-256 端到端加密</strong>后再传输存储。</p><p><strong>透明声明：</strong> 邮箱、姓名、事件日期和分类以可读形式保存，以便系统自动计算倒计时并按时发送提醒邮件。若通过“忘记密码”重置新密码，旧密码加密的内容将无法再解密。</p></section>
+          <section><h2>5. 邮件提醒</h2><p>系统会在事件前 1 天向您的注册邮箱发送提醒。由于标题和备注已端到端加密，提醒邮件仅显示基本日期与分类信息，不会泄露私密备注。</p></section>
+          <section><h2>6. 基础设施服务商</h2><p>MemoRemind 使用 <strong>Google Sheets、Google Apps Script 和 Gmail</strong> 进行独立数据存储与邮件发送，并使用 <strong>Vercel</strong> 提供网站托管服务。</p></section>
+          <section><h2>7. 数据保留期限</h2><p>账户与事件数据在账户有效期内持续保留。您在应用中删除事件后数据将立即清除；申请注销账户后，所有相关数据将在 7 个工作日内永久删除。</p></section>
+          <section><h2>8. 用户权利与联系</h2><p>您可通过注册邮箱联系我们查询、修改或删除您的个人数据。</p><p><strong>联系邮箱：</strong> memoremind.support@gmail.com · <strong>预计回复时间：</strong> 48 个工作小时内。</p></section>
+          <section><h2>9. 信息安全</h2><p>我们采用客户端 AES-256 加密、密码哈希及独立用户数据文件隔离机制，全力保障您的数据安全。</p></section>
+          <section><h2>10. 政策变更</h2><p>如服务或法规发生变化，我们将在本页面发布更新后的隐私政策及生效日期。</p></section>
+          <section><h2>11. 联系方式</h2><p><strong>运营方：</strong> MemoRemind · <strong>邮箱：</strong> memoremind.support@gmail.com · <strong>电话：</strong> +84 877 876 441</p></section>
+        `
+      },
+      ko: {
+        title: '개인정보 처리방침 | MemoRemind',
+        heading: '개인정보 처리방침',
+        sub: '우리는 귀하의 소중한 추억과 개인정보를 존중합니다.',
+        home: '홈으로 돌아가기',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · 개인정보 보호</span>
+            <p><strong>시행일:</strong> 2026년 12월 16일</p>
+            <p><strong>운영자:</strong> MemoRemind</p>
+            <p>본 방침은 MemoRemind가 수집하는 데이터, 사용 목적, 보관 및 보호 방법, 그리고 이용자의 권리 행사 방법을 설명합니다.</p>
+          </div>
+          <section><h2>1. 적용 범위</h2><p>본 방침은 계정 등록, 일정 관리 및 이메일 알림을 포함한 MemoRemind 서비스 이용자에게 적용됩니다.</p></section>
+          <section><h2>2. 처리하는 데이터</h2><ul>
+            <li><strong>계정 정보:</strong> 이메일 주소, 이름, 표시 언어, 요금제, 생성일 및 만료일.</li>
+            <li><strong>인증 정보:</strong> 단방향 암호화 해시 비밀번호(SHA-256) 및 비밀번호 재설정용 임시 OTP 코드.</li>
+            <li><strong>일정 데이터:</strong> 일정 ID, 날짜, 카테고리, 매년 반복 여부 및 암호화된 일정 제목/비밀 메모.</li>
+            <li><strong>운영 데이터:</strong> 알림 발송 상태 및 서비스 보안을 위한 필수 기술 로그.</li>
+          </ul></section>
+          <section><h2>3. 이용 목적</h2><ul>
+            <li>계정 생성 및 관리, 로그인 인증 및 비밀번호 복구 지원.</li>
+            <li>일정 저장 및 표시, 기일 전 이메일 알림 발송.</li>
+            <li>서비스 안정성 유지 및 무단 접근 방지.</li>
+          </ul><p>당사는 광고 목적으로 고객 이메일 목록을 제3자에게 판매하거나 공유하지 않습니다.</p></section>
+          <section><h2>4. 비밀번호 및 일정 내용 보호</h2><p>비밀번호는 단방향 해시값으로 저장됩니다. 일정 제목과 비밀 메모는 전송 및 저장 전 브라우저에서 귀하의 비밀번호로 <strong>AES-256 종단간 암호화</strong>됩니다.</p><p><strong>투명성 안내:</strong> 이메일, 이름, 날짜 및 카테고리는 디데이 계산 및 알림 발송을 위해 읽을 수 있는 형태로 저장됩니다. '비밀번호 찾기'로 새 비밀번호를 설정할 경우, 이전 비밀번호로 암호화된 내용은 복호화할 수 없습니다.</p></section>
+          <section><h2>5. 알림 이메일</h2><p>일정 하루 전에 등록된 이메일로 알림을 발송합니다. 종단간 암호화 적용으로 인해 이메일에는 비밀 메모가 노출되지 않고 기본 일정 정보만 표시됩니다.</p></section>
+          <section><h2>6. 인프라 제공업체</h2><p>MemoRemind는 계정별 데이터 분리 저장 및 알림 발송을 위해 <strong>Google Sheets, Google Apps Script, Gmail</strong>을 사용하며, 웹 호스팅을 위해 <strong>Vercel</strong>을 사용합니다.</p></section>
+          <section><h2>7. 보유 기간</h2><p>데이터는 계정이 활성화된 동안 보관됩니다. 앱에서 일정을 삭제하면 즉시 삭제되며, 계정 전체 삭제 요청 시 영업일 기준 7일 이내에 영구 삭제됩니다.</p></section>
+          <section><h2>8. 이용자 권리</h2><p>등록된 이메일을 통해 데이터 열람, 수정 또는 계정 삭제를 요청하실 수 있습니다.</p><p><strong>문의처:</strong> memoremind.support@gmail.com · <strong>응답 시간:</strong> 영업일 기준 48시간 이내.</p></section>
+          <section><h2>9. 정보 보안</h2><p>클라이언트 측 AES-256 암호화, 비밀번호 해싱 및 사용자별 데이터 파일 분리를 통해 무단 접근을 방지합니다.</p></section>
+          <section><h2>10. 방침 변경</h2><p>서비스 변경 시 본 페이지에 개정된 방침과 시행일을 공지합니다.</p></section>
+          <section><h2>11. 연락처</h2><p><strong>운영자:</strong> MemoRemind · <strong>이메일:</strong> memoremind.support@gmail.com · <strong>전화:</strong> +84 877 876 441</p></section>
+        `
+      },
+      ja: {
+        title: 'プライバシーポリシー | MemoRemind',
+        heading: 'プライバシーポリシー',
+        sub: '私たちはあなたの大切な思い出と個人情報を尊重します。',
+        home: 'ホームへ戻る',
+        html: `
+          <div class="intro">
+            <span class="tag">MemoRemind · プライバシー</span>
+            <p><strong>発効日：</strong> 2026年12月16日</p>
+            <p><strong>運営者：</strong> MemoRemind</p>
+            <p>本ポリシーは、MemoRemindが収集する情報、利用目的、保管・保護方法、および個人情報に関する権利の行使方法について説明します。</p>
+          </div>
+          <section><h2>1. 適用範囲</h2><p>本ポリシーは、アカウント登録、イベント管理、メール通知を含むMemoRemindサービスのすべての利用者に適用されます。</p></section>
+          <section><h2>2. 取り扱うデータ</h2><ul>
+            <li><strong>アカウント情報：</strong> メールアドレス、氏名、表示言語、プラン情報、作成日および有効期限。</li>
+            <li><strong>認証情報：</strong> 一方向ハッシュ化されたパスワード（SHA-256）、パスワード再設定用の一時OTPコード。</li>
+            <li><strong>イベントデータ：</strong> イベントID、日付、カテゴリー、毎年繰り返し設定、および暗号化されたタイトル・秘密メモ。</li>
+            <li><strong>運用データ：</strong> リマインダー送信状況およびセキュリティ維持に必要な技術ログ。</li>
+          </ul></section>
+          <section><h2>3. 利用目的</h2><ul>
+            <li>アカウントの作成・管理、ログイン認証、パスワード再設定のサポート。</li>
+            <li>イベントの保存・表示およびメールリマインダーの送信。</li>
+            <li>サービスの安定運用および不正アクセスの防止。</li>
+          </ul><p>広告目的で顧客のメールアドレスを第三者に販売、貸与、または提供することは一切ありません。</p></section>
+          <section><h2>4. パスワードとイベント内容の保護</h2><p>パスワードは平文ではなく一方向ハッシュ値として保存されます。イベント名と秘密メモは、送信・保存前にブラウザ上でご自身のパスワードを用いて <strong>AES-256 エンドツーエンド暗号化</strong>されます。</p><p><strong>透明性に関するご案内：</strong> メールアドレス、氏名、日付、カテゴリーはカウントダウン計算と通知送信のために読み取り可能な形式で保存されます。「パスワードを忘れた場合」から再設定を行うと、旧パスワードで暗号化された内容は復号できなくなります。</p></section>
+          <section><h2>5. リマインダーメール</h2><p>イベントの1日前に登録メールアドレスへ通知を送信します。エンドツーエンド暗号化により、秘密メモの内容がメール本文に露出することはありません。</p></section>
+          <section><h2>6. インフラ提供事業者</h2><p>MemoRemindは、アカウントごとの独立データ保管と通知送信に <strong>Google Sheets、Google Apps Script、Gmail</strong> を、Webホスティングに <strong>Vercel</strong> を利用しています。</p></section>
+          <section><h2>7. 保存期間</h2><p>アカウントが有効な間、データは保持されます。アプリ上でイベントを削除すると即座に消去され、アカウント完全削除の申請後は7営業日以内にすべてのデータを完全に削除します。</p></section>
+          <section><h2>8. ユーザーの権利</h2><p>ご登録のメールアドレスからご連絡いただくことで、データの開示・訂正・アカウント削除を請求できます。</p><p><strong>窓口：</strong> memoremind.support@gmail.com ・ <strong>対応目安：</strong> 48営業時間以内。</p></section>
+          <section><h2>9. 情報セキュリティ</h2><p>クライアント側AES-256暗号化、パスワードハッシュ化、ユーザー別データファイルの分離により不正アクセスを防止します。</p></section>
+          <section><h2>10. ポリシーの変更</h2><p>サービス内容の変更等に伴い本ポリシーを改定する場合は、本ページにて発効日とともに公表します。</p></section>
+          <section><h2>11. お問い合わせ</h2><p><strong>運営者：</strong> MemoRemind ・ <strong>メール：</strong> memoremind.support@gmail.com ・ <strong>電話：</strong> +84 877 876 441</p></section>
+        `
+      }
+    };
+
+    function setPrivacyLang(lang) {
+      const data = PRIVACY_DATA[lang] || PRIVACY_DATA.vi;
+      document.documentElement.lang = lang;
+      document.title = data.title;
+      document.getElementById('page-heading').innerText = data.heading;
+      document.getElementById('page-sub').innerText = data.sub;
+      document.getElementById('footer-home').innerText = data.home;
+      document.getElementById('policy-content').innerHTML = data.html;
+      document.getElementById('lang-switcher').value = lang;
+      localStorage.setItem('memoremind_lang', lang);
+    }
+
+    // Tự động nhận diện ngôn ngữ từ URL (?lang=en) hoặc từ trang chính
+    (function initPrivacyLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      const savedLang = localStorage.getItem('memoremind_lang');
+      const initialLang = (urlLang && PRIVACY_DATA[urlLang]) ? urlLang : ((savedLang && PRIVACY_DATA[savedLang]) ? savedLang : 'vi');
+      setPrivacyLang(initialLang);
+    })();
+  </script>
 </body>
 </html>
