@@ -151,13 +151,18 @@
         </div>
       </div>
     </div>
+
+    <footer class="mt-10 pt-4 border-t border-slate-200 text-center text-xs text-slate-400">
+      © 2026 MemoRemind • 
+      <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="hover:text-indigo-600 underline">
+        Chính sách quyền riêng tư & Bảo mật dữ liệu
+      </a>
+    </footer>
   </div>
 
   <script>
-    // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz49utVRLswCJeIlhRGHB-uFkmfHtmQodI15LWYIWOoWA54kfhNpy1spbf6DUvIpNee9A/exec';
 
-    // --- TỪ ĐIỂN 6 NGÔN NGỮ: VIỆT (vi) - ANH (en) - PHÁP (fr) - HOA (zh) - HÀN (ko) - NHẬT (ja) ---
     const I18N = {
       vi: {
         page_title: 'MemoRemind - Quản lý Sinh nhật & Kỷ niệm (Mã hóa E2EE)',
@@ -194,7 +199,7 @@
         confirm_del: 'Bạn chắc chắn muốn xóa sự kiện này?',
         err_wrong_key: '🔒 [Dữ liệu bị khóa do khác mật khẩu]', err_decrypt: '🔒 [Không thể giải mã]',
         saved_ok: 'Đã mã hóa & lưu vào file dữ liệu riêng của bạn!',
-        privacy_link: 'Chính sách quyền riêng tư & Bảo mật dữ liệu',
+        privacy_link: 'Chính sách quyền riêng tư & Bảo mật dữ liệu'
       },
       en: {
         page_title: 'MemoRemind - Birthday & Anniversary Manager (E2EE Encrypted)',
@@ -230,9 +235,8 @@
         milestone: (y) => `${y} yrs`, orig_date: 'Date', yearly_tag: 'Yearly', delete: 'Delete',
         confirm_del: 'Are you sure you want to delete this event?',
         err_wrong_key: '🔒 [Locked: Different password]', err_decrypt: '🔒 [Unable to decrypt]',
-        
         saved_ok: 'Encrypted & saved to your private data file!',
-        privacy_link: 'Privacy Policy & Data Security',
+        privacy_link: 'Privacy Policy & Data Security'
       },
       fr: {
         page_title: 'MemoRemind - Gestion d’Anniversaires (Chiffrement E2EE)',
@@ -268,9 +272,8 @@
         milestone: (y) => `${y} ans`, orig_date: 'Date', yearly_tag: 'Annuel', delete: 'Supprimer',
         confirm_del: 'Voulez-vous vraiment supprimer cet événement ?',
         err_wrong_key: '🔒 [Verrouillé : Mot de passe différent]', err_decrypt: '🔒 [Déchiffrement impossible]',
-        
         saved_ok: 'Chiffré et enregistré dans votre fichier privé !',
-        privacy_link: 'Politique de confidentialité et sécurité',
+        privacy_link: 'Politique de confidentialité et sécurité'
       },
       zh: {
         page_title: 'MemoRemind - 生日与纪念日管理（端到端加密）',
@@ -306,9 +309,8 @@
         milestone: (y) => `第 ${y} 年`, orig_date: '日期', yearly_tag: '每年重复', delete: '删除',
         confirm_del: '确定要删除此日程吗？',
         err_wrong_key: '🔒 [已锁定：密码不匹配]', err_decrypt: '🔒 [无法解密]',
-        
         saved_ok: '已加密并保存至您的私人数据文件！',
-        privacy_link: '隐私政策与数据安全',
+        privacy_link: '隐私政策与数据安全'
       },
       ko: {
         page_title: 'MemoRemind - 생일 및 기념일 관리 (E2EE 암호화)',
@@ -344,9 +346,8 @@
         milestone: (y) => `${y}주년/세`, orig_date: '날짜', yearly_tag: '매년', delete: '삭제',
         confirm_del: '이 일정을 삭제하시겠습니까?',
         err_wrong_key: '🔒 [잠김: 비밀번호 불일치]', err_decrypt: '🔒 [복호화 불가]',
-        
         saved_ok: '암호화되어 개인 데이터 파일에 저장되었습니다!',
-        privacy_link: '개인정보 처리방침 및 데이터 보안',
+        privacy_link: '개인정보 처리방침 및 데이터 보안'
       },
       ja: {
         page_title: 'MemoRemind - 誕生日・記念日管理（E2EE暗号化）',
@@ -382,15 +383,13 @@
         milestone: (y) => `${y}周年/歳`, orig_date: '日付', yearly_tag: '毎年', delete: '削除',
         confirm_del: 'このイベントを削除してもよろしいですか？',
         err_wrong_key: '🔒 [ロック中：パスワード不一致]', err_decrypt: '🔒 [復号できません]',
-        
         saved_ok: '暗号化して個人データファイルに保存しました！',
-        privacy_link: 'プライバシーポリシーとデータ保護',
+        privacy_link: 'プライバシーポリシーとデータ保護'
       }
     };
 
     let currentLang = localStorage.getItem('memo_lang') || 'vi';
     let authMode = 'login';
-    // Dùng sessionStorage thay vì localStorage để khi tắt trình duyệt là xóa luôn chìa khóa giải mã
     let currentUser = JSON.parse(sessionStorage.getItem('memo_user')) || null;
     let secretKey = sessionStorage.getItem('memo_key') || null;
     let cachedEvents = [];
@@ -426,7 +425,6 @@
       document.getElementById('auth-btn').innerText = authMode === 'login' ? dict.btn_login : dict.btn_register;
     }
 
-    // --- HÀM MÃ HÓA & GIẢI MÃ AES-256 ---
     function encryptText(plainText) {
       if (!plainText) return '';
       return 'ENC:' + CryptoJS.AES.encrypt(plainText, secretKey).toString();
@@ -435,7 +433,7 @@
     function decryptText(cipherText) {
       const dict = I18N[currentLang] || I18N.vi;
       if (!cipherText) return '';
-      if (!cipherText.startsWith('ENC:')) return cipherText; // Tương thích dữ liệu cũ chưa mã hóa
+      if (!cipherText.startsWith('ENC:')) return cipherText;
       try {
         const rawCipher = cipherText.substring(4);
         const bytes = CryptoJS.AES.decrypt(rawCipher, secretKey);
@@ -507,10 +505,11 @@
         const res = await callAPI(payload);
         if (res.status === 'success') {
           currentUser = res.user;
-          secretKey = rawPassword; // Lưu chìa khóa giải mã trong phiên làm việc hiện tại
+          secretKey = rawPassword;
           if (currentUser.lang && I18N[currentUser.lang]) {
             currentLang = currentUser.lang;
             localStorage.setItem('memo_lang', currentLang);
+            localStorage.setItem('memoremind_lang', currentLang);
             document.getElementById('lang-selector').value = currentLang;
             applyTranslations();
           }
@@ -593,7 +592,6 @@
       listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">${dict.loading}</p>`;
       const res = await callAPI({ action: 'getEvents', email: currentUser.email });
       if (res.status === 'success') {
-        // Giải mã dữ liệu ngay tại trình duyệt của khách
         cachedEvents = res.events.map(ev => ({
           ...ev,
           title: decryptText(ev.title),
@@ -674,7 +672,6 @@
       btn.disabled = true;
       btn.innerText = dict.btn_saving;
 
-      // Mã hóa Title và Note ngay tại trình duyệt trước khi gửi lên Google Sheet
       const encryptedTitle = encryptText(document.getElementById('evt-title').value);
       const encryptedNote = encryptText(document.getElementById('evt-note').value);
 
@@ -687,31 +684,25 @@
         isYearly: document.getElementById('evt-yearly').checked,
         note: encryptedNote
       });
-      
+
       if (res.status === 'success') {
-     alert(dict.saved_ok);
-     e.target.reset();
-     document.getElementById('evt-yearly').checked = true;
-     loadEvents();
-   } else {
-     alert(res.message);
-   }
-  }
+        alert(dict.saved_ok);
+        e.target.reset();
+        document.getElementById('evt-yearly').checked = true;
+        loadEvents();
+      } else {
+        alert(res.message);
+      }
+      btn.disabled = false;
+      btn.innerText = dict.btn_save;
+    }
+
     async function deleteEvent(id) {
       const dict = I18N[currentLang] || I18N.vi;
       if (!confirm(dict.confirm_del)) return;
       const res = await callAPI({ action: 'deleteEvent', email: currentUser.email, id });
       if (res.status === 'success') loadEvents();
     }
-
-    <footer class="mt-10 pt-4 border-t border-slate-200 text-center text-xs text-slate-400">
-      © 2026 MemoRemind • 
-      <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="hover:text-indigo-600 underline">
-        Chính sách quyền riêng tư & Bảo mật dữ liệu
-      </a>
-    </footer>
-
-    
   </script>
 </body>
 </html>
