@@ -401,6 +401,7 @@
 
     function changeLanguage(lang) {
       currentLang = lang;
+      localStorage.setItem('memoremind_lang', lang);
       localStorage.setItem('memo_lang', lang);
       applyTranslations();
       if (cachedEvents.length > 0) renderEvents(cachedEvents);
