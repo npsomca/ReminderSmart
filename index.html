@@ -676,13 +676,13 @@
       });
       alert(res.message);
       if (res.status === 'success') {
-        e.target.reset();
-        document.getElementById('evt-yearly').checked = true;
-        loadEvents();
-      }
-      btn.disabled = false;
-      btn.innerText = dict.btn_save;
-    }
+     alert(dict.saved_ok);
+     e.target.reset();
+     document.getElementById('evt-yearly').checked = true;
+     loadEvents();
+   } else {
+     alert(res.message);
+   }
 
     async function deleteEvent(id) {
       const dict = I18N[currentLang] || I18N.vi;
