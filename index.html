@@ -10,32 +10,44 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
+  <!-- THANH CHỌN 6 NGÔN NGỮ: VIỆT - ANH - PHÁP - HOA - HÀN - NHẬT -->
+  <div class="max-w-4xl mx-auto pt-4 px-4 flex justify-end">
+    <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-white border border-slate-200 text-xs font-medium text-slate-700 rounded-lg px-3 py-1.5 shadow-sm focus:outline-none focus:border-indigo-500 cursor-pointer">
+      <option value="vi">🇻🇳 Tiếng Việt</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="zh">🇨🇳 中文 (Hoa)</option>
+      <option value="ko">🇰🇷 한국어 (Hàn)</option>
+      <option value="ja">🇯🇵 日本語 (Nhật)</option>
+    </select>
+  </div>
+
   <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU -->
-  <div id="auth-screen" class="max-w-md mx-auto pt-14 px-4">
+  <div id="auth-screen" class="max-w-md mx-auto pt-8 px-4">
     <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
       <div class="text-center mb-6">
         <h1 class="text-2xl font-bold text-indigo-600">MemoRemind</h1>
-        <p class="text-xs text-emerald-600 font-medium mt-1">🔒 Dữ liệu được mã hóa đầu cuối bằng mật khẩu của bạn</p>
+        <p data-i18n="e2ee_badge" class="text-xs text-emerald-600 font-medium mt-1">🔒 Dữ liệu được mã hóa đầu cuối bằng mật khẩu của bạn</p>
       </div>
 
       <div id="auth-tabs" class="flex border-b border-slate-200 mb-6">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600">Đăng nhập</button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2 text-sm font-semibold text-slate-400">Đăng ký dùng thử</button>
+        <button id="tab-login" onclick="switchAuthTab('login')" data-i18n="tab_login" class="w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600">Đăng nhập</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" data-i18n="tab_register" class="w-1/2 py-2 text-sm font-semibold text-slate-400">Đăng ký dùng thử</button>
       </div>
 
       <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
         <div id="name-field" class="hidden">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Họ và tên</label>
-          <input type="text" id="fullName" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="Nguyễn Văn A">
+          <label data-i18n="label_name" class="block text-xs font-medium text-slate-600 mb-1">Họ và tên</label>
+          <input type="text" id="fullName" data-i18n-placeholder="ph_name" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="Nguyễn Văn A">
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Email nhận thông báo</label>
+          <label data-i18n="label_email" class="block text-xs font-medium text-slate-600 mb-1">Email nhận thông báo</label>
           <input type="email" id="email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="email@gmail.com">
         </div>
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-medium text-slate-600">Mật khẩu (Chìa khóa giải mã)</label>
-            <button type="button" id="forgot-link" onclick="showResetBox()" class="text-xs text-indigo-600 hover:underline">Quên mật khẩu?</button>
+            <label data-i18n="label_pass" class="block text-xs font-medium text-slate-600">Mật khẩu (Chìa khóa giải mã)</label>
+            <button type="button" id="forgot-link" onclick="showResetBox()" data-i18n="forgot_pass" class="text-xs text-indigo-600 hover:underline">Quên mật khẩu?</button>
           </div>
           <input type="password" id="password" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500" placeholder="••••••••">
         </div>
@@ -44,29 +56,29 @@
 
       <!-- Khung Tạo mật khẩu mới -->
       <div id="reset-box" class="hidden space-y-4">
-        <h3 class="font-bold text-slate-700 text-sm text-center">Tạo mật khẩu mới</h3>
-        <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-[11px] text-amber-800">
-          ⚠️ <b>Lưu ý bảo mật:</b> Vì dữ liệu cũ được mã hóa bằng mật khẩu cũ, khi đặt mật khẩu mới bạn sẽ không thể đọc lại nội dung các ghi chú cũ.
+        <h3 data-i18n="reset_title" class="font-bold text-slate-700 text-sm text-center">Tạo mật khẩu mới</h3>
+        <div data-i18n="reset_warn" class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-[11px] text-amber-800">
+          ⚠️ Lưu ý bảo mật: Vì dữ liệu cũ được mã hóa bằng mật khẩu cũ, khi đặt mật khẩu mới bạn sẽ không thể đọc lại nội dung các ghi chú cũ.
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Nhập Email đã đăng ký</label>
+          <label data-i18n="label_reset_email" class="block text-xs font-medium text-slate-600 mb-1">Nhập Email đã đăng ký</label>
           <div class="flex gap-2">
             <input type="email" id="reset-email" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" placeholder="email@gmail.com">
-            <button type="button" id="send-otp-btn" onclick="requestOTP()" class="shrink-0 bg-slate-800 hover:bg-slate-900 text-white text-xs px-3 py-2 rounded-lg">Gửi mã OTP</button>
+            <button type="button" id="send-otp-btn" onclick="requestOTP()" data-i18n="btn_send_otp" class="shrink-0 bg-slate-800 hover:bg-slate-900 text-white text-xs px-3 py-2 rounded-lg">Gửi mã OTP</button>
           </div>
         </div>
         <form onsubmit="submitNewPassword(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Mã OTP 6 số trong Email</label>
-            <input type="text" id="reset-otp" required placeholder="VD: 482910" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label data-i18n="label_otp" class="block text-xs font-medium text-slate-600 mb-1">Mã OTP 6 số trong Email</label>
+            <input type="text" id="reset-otp" required data-i18n-placeholder="ph_otp" placeholder="VD: 482910" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Mật khẩu mới</label>
-            <input type="password" id="reset-new-pass" required placeholder="Nhập mật khẩu mới" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label data-i18n="label_new_pass" class="block text-xs font-medium text-slate-600 mb-1">Mật khẩu mới</label>
+            <input type="password" id="reset-new-pass" required data-i18n-placeholder="ph_new_pass" placeholder="Nhập mật khẩu mới" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
-          <button type="submit" id="reset-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg text-sm">Xác nhận tạo mật khẩu mới</button>
+          <button type="submit" id="reset-btn" data-i18n="btn_confirm_reset" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg text-sm">Xác nhận tạo mật khẩu mới</button>
         </form>
-        <button type="button" onclick="hideResetBox()" class="w-full text-xs text-slate-500 hover:text-indigo-600 pt-1">← Quay lại đăng nhập</button>
+        <button type="button" onclick="hideResetBox()" data-i18n="btn_back" class="w-full text-xs text-slate-500 hover:text-indigo-600 pt-1">← Quay lại đăng nhập</button>
       </div>
 
       <p id="auth-msg" class="text-center text-xs text-red-500 mt-4"></p>
@@ -74,62 +86,62 @@
   </div>
 
   <!-- MÀN HÌNH CHÍNH (DASHBOARD) -->
-  <div id="app-screen" class="hidden max-w-4xl mx-auto py-8 px-4">
+  <div id="app-screen" class="hidden max-w-4xl mx-auto py-6 px-4">
     <div class="flex flex-wrap justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-6 gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <h2 class="text-lg font-bold text-slate-800">Xin chào, <span id="user-name" class="text-indigo-600"></span></h2>
-          <span class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">🔒 Đã mã hóa AES-256</span>
+          <h2 class="text-lg font-bold text-slate-800"><span data-i18n="hello">Xin chào</span>, <span id="user-name" class="text-indigo-600"></span></h2>
+          <span data-i18n="aes_badge" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">🔒 Đã mã hóa AES-256</span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
           Email: <span id="user-email"></span> • 
-          Gói: <span id="user-plan" class="font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-600"></span> • 
-          Hạn dùng: <span id="user-expiry" class="font-semibold text-slate-700"></span>
+          <span data-i18n="plan">Gói</span>: <span id="user-plan" class="font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-600"></span> • 
+          <span data-i18n="expiry">Hạn dùng</span>: <span id="user-expiry" class="font-semibold text-slate-700"></span>
         </p>
       </div>
-      <button onclick="logout()" class="text-xs text-slate-500 hover:text-red-600 border border-slate-200 px-3 py-1.5 rounded-lg">Đăng xuất</button>
+      <button onclick="logout()" data-i18n="logout" class="text-xs text-slate-500 hover:text-red-600 border border-slate-200 px-3 py-1.5 rounded-lg">Đăng xuất</button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 h-fit">
-        <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện bảo mật</h3>
+        <h3 data-i18n="add_title" class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện bảo mật</h3>
         <form onsubmit="addEvent(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Tên sự kiện / Người thân</label>
-            <input type="text" id="evt-title" required placeholder="VD: Sinh nhật Ba, Ngày cưới..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label data-i18n="evt_name" class="block text-xs font-medium text-slate-600 mb-1">Tên sự kiện / Người thân</label>
+            <input type="text" id="evt-title" required data-i18n-placeholder="ph_evt_title" placeholder="VD: Sinh nhật Ba, Ngày cưới..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Phân loại</label>
+            <label data-i18n="evt_cat" class="block text-xs font-medium text-slate-600 mb-1">Phân loại</label>
             <select id="evt-category" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
-              <option value="Sinh nhật">🎂 Sinh nhật</option>
-              <option value="Kỷ niệm">❤️ Kỷ niệm</option>
-              <option value="Công việc">💼 Công việc / Hợp đồng</option>
-              <option value="Khác">📌 Khác</option>
+              <option value="Sinh nhật" data-i18n="cat_bday">🎂 Sinh nhật</option>
+              <option value="Kỷ niệm" data-i18n="cat_anni">❤️ Kỷ niệm</option>
+              <option value="Công việc" data-i18n="cat_work">💼 Công việc / Hợp đồng</option>
+              <option value="Khác" data-i18n="cat_other">📌 Khác</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Ngày gốc (Năm/Tháng/Ngày)</label>
+            <label data-i18n="evt_date" class="block text-xs font-medium text-slate-600 mb-1">Ngày gốc (Năm/Tháng/Ngày)</label>
             <input type="date" id="evt-date" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
           <div class="flex items-center gap-2 pt-1">
             <input type="checkbox" id="evt-yearly" checked class="w-4 h-4 text-indigo-600 rounded">
-            <label for="evt-yearly" class="text-xs text-slate-600">Lặp lại hàng năm (Tự tính tuổi/số năm)</label>
+            <label for="evt-yearly" data-i18n="evt_yearly" class="text-xs text-slate-600">Lặp lại hàng năm (Tự tính tuổi/số năm)</label>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Ghi chú bí mật</label>
-            <textarea id="evt-note" rows="2" placeholder="Chỉ bạn mới đọc được nội dung này..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+            <label data-i18n="evt_note" class="block text-xs font-medium text-slate-600 mb-1">Ghi chú bí mật</label>
+            <textarea id="evt-note" rows="2" data-i18n-placeholder="ph_evt_note" placeholder="Chỉ bạn mới đọc được nội dung này..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
           </div>
-          <button type="submit" id="add-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition">Mã hóa & Lưu lịch nhắc</button>
+          <button type="submit" id="add-btn" data-i18n="btn_save" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition">Mã hóa & Lưu lịch nhắc</button>
         </form>
       </div>
 
       <div class="md:col-span-2 space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Danh sách sự kiện (<span id="evt-count">0</span>)</h3>
-          <button onclick="loadEvents()" class="text-xs text-indigo-600 hover:underline">↻ Làm mới</button>
+          <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider"><span data-i18n="list_title">Danh sách sự kiện</span> (<span id="evt-count">0</span>)</h3>
+          <button onclick="loadEvents()" data-i18n="btn_refresh" class="text-xs text-indigo-600 hover:underline">↻ Làm mới</button>
         </div>
         <div id="events-list" class="space-y-3">
-          <p class="text-sm text-slate-400 text-center py-8">Đang tải dữ liệu...</p>
+          <p data-i18n="loading" class="text-sm text-slate-400 text-center py-8">Đang tải dữ liệu...</p>
         </div>
       </div>
     </div>
@@ -139,12 +151,256 @@
     // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz49utVRLswCJeIlhRGHB-uFkmfHtmQodI15LWYIWOoWA54kfhNpy1spbf6DUvIpNee9A/exec';
 
+    // --- TỪ ĐIỂN 6 NGÔN NGỮ: VIỆT (vi) - ANH (en) - PHÁP (fr) - HOA (zh) - HÀN (ko) - NHẬT (ja) ---
+    const I18N = {
+      vi: {
+        page_title: 'MemoRemind - Quản lý Sinh nhật & Kỷ niệm (Mã hóa E2EE)',
+        e2ee_badge: '🔒 Dữ liệu được mã hóa đầu cuối bằng mật khẩu của bạn',
+        tab_login: 'Đăng nhập', tab_register: 'Đăng ký dùng thử',
+        label_name: 'Họ và tên', ph_name: 'Nguyễn Văn A',
+        label_email: 'Email nhận thông báo',
+        label_pass: 'Mật khẩu (Chìa khóa giải mã)', forgot_pass: 'Quên mật khẩu?',
+        btn_login: 'Đăng nhập', btn_register: 'Tạo tài khoản dùng thử (7 ngày)',
+        btn_authenticating: 'Đang xác thực...', err_conn: 'Lỗi kết nối máy chủ!',
+        reset_title: 'Tạo mật khẩu mới',
+        reset_warn: '⚠️ Lưu ý bảo mật: Vì dữ liệu cũ được mã hóa bằng mật khẩu cũ, khi đặt mật khẩu mới bạn sẽ không thể đọc lại nội dung các ghi chú cũ.',
+        label_reset_email: 'Nhập Email đã đăng ký', btn_send_otp: 'Gửi mã OTP', btn_sending: 'Đang gửi...',
+        err_enter_email: 'Vui lòng nhập email!',
+        label_otp: 'Mã OTP 6 số trong Email', ph_otp: 'VD: 482910',
+        label_new_pass: 'Mật khẩu mới', ph_new_pass: 'Nhập mật khẩu mới',
+        btn_confirm_reset: 'Xác nhận tạo mật khẩu mới', btn_updating: 'Đang cập nhật...',
+        btn_back: '← Quay lại đăng nhập',
+        hello: 'Xin chào', aes_badge: '🔒 Đã mã hóa AES-256',
+        plan: 'Gói', expiry: 'Hạn dùng', logout: 'Đăng xuất',
+        add_title: 'Thêm sự kiện bảo mật',
+        evt_name: 'Tên sự kiện / Người thân', ph_evt_title: 'VD: Sinh nhật Ba, Ngày cưới...',
+        evt_cat: 'Phân loại',
+        cat_bday: '🎂 Sinh nhật', cat_anni: '❤️ Kỷ niệm', cat_work: '💼 Công việc / Hợp đồng', cat_other: '📌 Khác',
+        evt_date: 'Ngày gốc (Năm/Tháng/Ngày)',
+        evt_yearly: 'Lặp lại hàng năm (Tự tính tuổi/số năm)',
+        evt_note: 'Ghi chú bí mật', ph_evt_note: 'Chỉ bạn mới đọc được nội dung này...',
+        btn_save: 'Mã hóa & Lưu lịch nhắc', btn_saving: 'Đang mã hóa & lưu...',
+        list_title: 'Danh sách sự kiện', btn_refresh: '↻ Làm mới',
+        loading: 'Đang tải và giải mã dữ liệu...',
+        empty_list: 'Chưa có sự kiện nào. Dữ liệu của bạn được bảo vệ bằng mã hóa AES-256!',
+        today: 'Hôm nay!', tomorrow: 'Ngày mai', days_left: (d) => `Còn ${d} ngày`, passed: 'Đã qua',
+        milestone: (y) => `Mốc ${y} năm`, orig_date: 'Ngày gốc', yearly_tag: 'Lặp hàng năm', delete: 'Xóa',
+        confirm_del: 'Bạn chắc chắn muốn xóa sự kiện này?',
+        err_wrong_key: '🔒 [Dữ liệu bị khóa do khác mật khẩu]', err_decrypt: '🔒 [Không thể giải mã]'
+      },
+      en: {
+        page_title: 'MemoRemind - Birthday & Anniversary Manager (E2EE Encrypted)',
+        e2ee_badge: '🔒 End-to-end encrypted with your personal password',
+        tab_login: 'Sign In', tab_register: 'Free Trial Sign Up',
+        label_name: 'Full Name', ph_name: 'John Doe',
+        label_email: 'Notification Email',
+        label_pass: 'Password (Decryption Key)', forgot_pass: 'Forgot password?',
+        btn_login: 'Sign In', btn_register: 'Start 7-Day Free Trial',
+        btn_authenticating: 'Authenticating...', err_conn: 'Server connection error!',
+        reset_title: 'Reset Password',
+        reset_warn: '⚠️ Security Note: Since existing data was encrypted with your previous password, you will not be able to decrypt old notes after resetting.',
+        label_reset_email: 'Registered Email', btn_send_otp: 'Send OTP', btn_sending: 'Sending...',
+        err_enter_email: 'Please enter your email!',
+        label_otp: '6-Digit OTP from Email', ph_otp: 'e.g. 482910',
+        label_new_pass: 'New Password', ph_new_pass: 'Enter new password',
+        btn_confirm_reset: 'Confirm New Password', btn_updating: 'Updating...',
+        btn_back: '← Back to Sign In',
+        hello: 'Hello', aes_badge: '🔒 AES-256 Encrypted',
+        plan: 'Plan', expiry: 'Expires', logout: 'Logout',
+        add_title: 'Add Encrypted Event',
+        evt_name: 'Event / Person Name', ph_evt_title: 'e.g. Dad’s Birthday, Anniversary...',
+        evt_cat: 'Category',
+        cat_bday: '🎂 Birthday', cat_anni: '❤️ Anniversary', cat_work: '💼 Work / Contract', cat_other: '📌 Other',
+        evt_date: 'Original Date (Year/Month/Day)',
+        evt_yearly: 'Repeat yearly (Auto-calculate age/years)',
+        evt_note: 'Secret Note', ph_evt_note: 'Only you can read this content...',
+        btn_save: 'Encrypt & Save Reminder', btn_saving: 'Encrypting & saving...',
+        list_title: 'Event List', btn_refresh: '↻ Refresh',
+        loading: 'Loading and decrypting data...',
+        empty_list: 'No events yet. Your data is protected with AES-256 encryption!',
+        today: 'Today!', tomorrow: 'Tomorrow', days_left: (d) => `In ${d} days`, passed: 'Passed',
+        milestone: (y) => `${y} yrs`, orig_date: 'Date', yearly_tag: 'Yearly', delete: 'Delete',
+        confirm_del: 'Are you sure you want to delete this event?',
+        err_wrong_key: '🔒 [Locked: Different password]', err_decrypt: '🔒 [Unable to decrypt]'
+      },
+      fr: {
+        page_title: 'MemoRemind - Gestion d’Anniversaires (Chiffrement E2EE)',
+        e2ee_badge: '🔒 Chiffré de bout en bout avec votre mot de passe',
+        tab_login: 'Connexion', tab_register: 'Essai gratuit',
+        label_name: 'Nom complet', ph_name: 'Jean Dupont',
+        label_email: 'E-mail de notification',
+        label_pass: 'Mot de passe (Clé de déchiffrement)', forgot_pass: 'Mot de passe oublié ?',
+        btn_login: 'Se connecter', btn_register: 'Démarrer l’essai de 7 jours',
+        btn_authenticating: 'Authentification...', err_conn: 'Erreur de connexion au serveur !',
+        reset_title: 'Créer un nouveau mot de passe',
+        reset_warn: '⚠️ Note de sécurité : Les anciennes données étant chiffrées avec l’ancien mot de passe, vous ne pourrez plus lire les anciennes notes après réinitialisation.',
+        label_reset_email: 'E-mail enregistré', btn_send_otp: 'Envoyer OTP', btn_sending: 'Envoi...',
+        err_enter_email: 'Veuillez saisir votre e-mail !',
+        label_otp: 'Code OTP à 6 chiffres reçu par e-mail', ph_otp: 'ex. 482910',
+        label_new_pass: 'Nouveau mot de passe', ph_new_pass: 'Saisir le nouveau mot de passe',
+        btn_confirm_reset: 'Confirmer le nouveau mot de passe', btn_updating: 'Mise à jour...',
+        btn_back: '← Retour à la connexion',
+        hello: 'Bonjour', aes_badge: '🔒 Chiffré AES-256',
+        plan: 'Forfait', expiry: 'Expire le', logout: 'Déconnexion',
+        add_title: 'Ajouter un événement sécurisé',
+        evt_name: 'Nom de l’événement / Proche', ph_evt_title: 'ex. Anniversaire Papa, Mariage...',
+        evt_cat: 'Catégorie',
+        cat_bday: '🎂 Anniversaire', cat_anni: '❤️ Commémoration', cat_work: '💼 Travail / Contrat', cat_other: '📌 Autre',
+        evt_date: 'Date d’origine (Année/Mois/Jour)',
+        evt_yearly: 'Répéter chaque année (Calcul auto des années)',
+        evt_note: 'Note secrète', ph_evt_note: 'Vous seul pouvez lire ce contenu...',
+        btn_save: 'Chiffrer et enregistrer', btn_saving: 'Chiffrement...',
+        list_title: 'Liste des événements', btn_refresh: '↻ Actualiser',
+        loading: 'Chargement et déchiffrement...',
+        empty_list: 'Aucun événement. Vos données sont protégées par chiffrement AES-256 !',
+        today: 'Aujourd’hui !', tomorrow: 'Demain', days_left: (d) => `Dans ${d} j`, passed: 'Passé',
+        milestone: (y) => `${y} ans`, orig_date: 'Date', yearly_tag: 'Annuel', delete: 'Supprimer',
+        confirm_del: 'Voulez-vous vraiment supprimer cet événement ?',
+        err_wrong_key: '🔒 [Verrouillé : Mot de passe différent]', err_decrypt: '🔒 [Déchiffrement impossible]'
+      },
+      zh: {
+        page_title: 'MemoRemind - 生日与纪念日管理（端到端加密）',
+        e2ee_badge: '🔒 使用您的密码进行端到端加密保护',
+        tab_login: '登录', tab_register: '免费试用注册',
+        label_name: '姓名', ph_name: '张伟',
+        label_email: '接收通知邮箱',
+        label_pass: '密码（解密密钥）', forgot_pass: '忘记密码？',
+        btn_login: '登录', btn_register: '开启 7 天免费试用',
+        btn_authenticating: '正在验证...', err_conn: '服务器连接错误！',
+        reset_title: '重置新密码',
+        reset_warn: '⚠️ 安全提示：由于历史数据使用旧密码加密，重置密码后将无法再读取旧的私密备注内容。',
+        label_reset_email: '输入已注册邮箱', btn_send_otp: '发送验证码', btn_sending: '发送中...',
+        err_enter_email: '请输入邮箱地址！',
+        label_otp: '邮箱中的 6 位验证码', ph_otp: '例如: 482910',
+        label_new_pass: '新密码', ph_new_pass: '输入新密码',
+        btn_confirm_reset: '确认创建新密码', btn_updating: '更新中...',
+        btn_back: '← 返回登录',
+        hello: '您好', aes_badge: '🔒 已启用 AES-256 加密',
+        plan: '套餐', expiry: '有效期至', logout: '退出登录',
+        add_title: '添加加密日程',
+        evt_name: '日程 / 亲友名称', ph_evt_title: '例如：爸爸生日、结婚纪念日...',
+        evt_cat: '分类',
+        cat_bday: '🎂 生日', cat_anni: '❤️ 纪念日', cat_work: '💼 工作 / 合同', cat_other: '📌 其他',
+        evt_date: '原始日期（年/月/日）',
+        evt_yearly: '每年重复（自动计算年龄/周年）',
+        evt_note: '私密备注', ph_evt_note: '仅您本人可查看此内容...',
+        btn_save: '加密并保存提醒', btn_saving: '正在加密保存...',
+        list_title: '日程列表', btn_refresh: '↻ 刷新',
+        loading: '正在加载并解密数据...',
+        empty_list: '暂无日程记录。您的数据受 AES-256 加密保护！',
+        today: '就是今天！', tomorrow: '明天', days_left: (d) => `还有 ${d} 天`, passed: '已过',
+        milestone: (y) => `第 ${y} 年`, orig_date: '日期', yearly_tag: '每年重复', delete: '删除',
+        confirm_del: '确定要删除此日程吗？',
+        err_wrong_key: '🔒 [已锁定：密码不匹配]', err_decrypt: '🔒 [无法解密]'
+      },
+      ko: {
+        page_title: 'MemoRemind - 생일 및 기념일 관리 (E2EE 암호화)',
+        e2ee_badge: '🔒 비밀번호로 종단간 암호화 보호됨',
+        tab_login: '로그인', tab_register: '무료 체험 가입',
+        label_name: '이름', ph_name: '홍길동',
+        label_email: '알림 받을 이메일',
+        label_pass: '비밀번호 (복호화 키)', forgot_pass: '비밀번호를 잊으셨나요?',
+        btn_login: '로그인', btn_register: '7일 무료 체험 시작',
+        btn_authenticating: '인증 중...', err_conn: '서버 연결 오류!',
+        reset_title: '새 비밀번호 설정',
+        reset_warn: '⚠️ 보안 안내: 기존 데이터는 이전 비밀번호로 암호화되어 있으므로, 새 비밀번호 설정 후에는 이전 메모를 읽을 수 없습니다.',
+        label_reset_email: '가입된 이메일 입력', btn_send_otp: 'OTP 전송', btn_sending: '전송 중...',
+        err_enter_email: '이메일을 입력해주세요!',
+        label_otp: '이메일의 6자리 OTP 코드', ph_otp: '예: 482910',
+        label_new_pass: '새 비밀번호', ph_new_pass: '새 비밀번호 입력',
+        btn_confirm_reset: '새 비밀번호 확인', btn_updating: '업데이트 중...',
+        btn_back: '← 로그인으로 돌아가기',
+        hello: '안녕하세요', aes_badge: '🔒 AES-256 암호화됨',
+        plan: '요금제', expiry: '만료일', logout: '로그아웃',
+        add_title: '보안 일정 추가',
+        evt_name: '일정 / 기념일 이름', ph_evt_title: '예: 아버지 생신, 결혼기념일...',
+        evt_cat: '분류',
+        cat_bday: '🎂 생일', cat_anni: '❤️ 기념일', cat_work: '💼 업무 / 계약', cat_other: '📌 기타',
+        evt_date: '기준 날짜 (년/월/일)',
+        evt_yearly: '매년 반복 (나이/주년 자동 계산)',
+        evt_note: '비밀 메모', ph_evt_note: '본인만 이 내용을 읽을 수 있습니다...',
+        btn_save: '암호화 및 저장', btn_saving: '암호화 및 저장 중...',
+        list_title: '일정 목록', btn_refresh: '↻ 새로고침',
+        loading: '데이터 로드 및 복호화 중...',
+        empty_list: '등록된 일정이 없습니다. 데이터는 AES-256 암호화로 보호됩니다!',
+        today: '오늘!', tomorrow: '내일', days_left: (d) => `${d}일 남음`, passed: '지남',
+        milestone: (y) => `${y}주년/세`, orig_date: '날짜', yearly_tag: '매년', delete: '삭제',
+        confirm_del: '이 일정을 삭제하시겠습니까?',
+        err_wrong_key: '🔒 [잠김: 비밀번호 불일치]', err_decrypt: '🔒 [복호화 불가]'
+      },
+      ja: {
+        page_title: 'MemoRemind - 誕生日・記念日管理（E2EE暗号化）',
+        e2ee_badge: '🔒 パスワードによるエンドツーエンド暗号化保護',
+        tab_login: 'ログイン', tab_register: '無料トライアル登録',
+        label_name: 'お名前', ph_name: '山田 太郎',
+        label_email: '通知用メールアドレス',
+        label_pass: 'パスワード（復号キー）', forgot_pass: 'パスワードをお忘れですか？',
+        btn_login: 'ログイン', btn_register: '7日間無料トライアルを開始',
+        btn_authenticating: '認証中...', err_conn: 'サーバー接続エラー！',
+        reset_title: '新しいパスワードを作成',
+        reset_warn: '⚠️ セキュリティ注意：以前のデータは旧パスワードで暗号化されているため、パスワード再設定後は過去のメモを復号できなくなります。',
+        label_reset_email: '登録済みメールアドレス', btn_send_otp: 'OTP送信', btn_sending: '送信中...',
+        err_enter_email: 'メールアドレスを入力してください！',
+        label_otp: 'メールに届いた6桁のOTPコード', ph_otp: '例: 482910',
+        label_new_pass: '新しいパスワード', ph_new_pass: '新しいパスワードを入力',
+        btn_confirm_reset: '新しいパスワードを確定', btn_updating: '更新中...',
+        btn_back: '← ログインに戻る',
+        hello: 'こんにちは', aes_badge: '🔒 AES-256 暗号化済み',
+        plan: 'プラン', expiry: '有効期限', logout: 'ログアウト',
+        add_title: '暗号化イベントを追加',
+        evt_name: 'イベント名 / 大切な人', ph_evt_title: '例：父の誕生日、結婚記念日...',
+        evt_cat: 'カテゴリー',
+        cat_bday: '🎂 誕生日', cat_anni: '❤️ 記念日', cat_work: '💼 仕事 / 契約', cat_other: '📌 その他',
+        evt_date: '基準日（年/月/日）',
+        evt_yearly: '毎年繰り返す（年齢・周年を自動計算）',
+        evt_note: '秘密のメモ', ph_evt_note: 'この内容はあなただけが読めます...',
+        btn_save: '暗号化して保存', btn_saving: '暗号化して保存中...',
+        list_title: 'イベント一覧', btn_refresh: '↻ 更新',
+        loading: 'データを読み込み・復号中...',
+        empty_list: 'イベントはまだありません。データはAES-256暗号化で保護されています！',
+        today: '今日！', tomorrow: '明日', days_left: (d) => `あと${d}日`, passed: '終了',
+        milestone: (y) => `${y}周年/歳`, orig_date: '日付', yearly_tag: '毎年', delete: '削除',
+        confirm_del: 'このイベントを削除してもよろしいですか？',
+        err_wrong_key: '🔒 [ロック中：パスワード不一致]', err_decrypt: '🔒 [復号できません]'
+      }
+    };
+
+    let currentLang = localStorage.getItem('memo_lang') || 'vi';
     let authMode = 'login';
     // Dùng sessionStorage thay vì localStorage để khi tắt trình duyệt là xóa luôn chìa khóa giải mã
     let currentUser = JSON.parse(sessionStorage.getItem('memo_user')) || null;
     let secretKey = sessionStorage.getItem('memo_key') || null;
+    let cachedEvents = [];
 
+    document.getElementById('lang-selector').value = currentLang;
+    applyTranslations();
     if (currentUser && secretKey) showApp();
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('memo_lang', lang);
+      applyTranslations();
+      if (cachedEvents.length > 0) renderEvents(cachedEvents);
+      if (currentUser) {
+        callAPI({ action: 'updateLang', email: currentUser.email, lang });
+      }
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.vi;
+      document.documentElement.lang = currentLang;
+      document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof dict[key] === 'string') el.innerText = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (typeof dict[key] === 'string') el.placeholder = dict[key];
+      });
+      document.getElementById('auth-btn').innerText = authMode === 'login' ? dict.btn_login : dict.btn_register;
+    }
 
     // --- HÀM MÃ HÓA & GIẢI MÃ AES-256 ---
     function encryptText(plainText) {
@@ -153,33 +409,35 @@
     }
 
     function decryptText(cipherText) {
+      const dict = I18N[currentLang] || I18N.vi;
       if (!cipherText) return '';
       if (!cipherText.startsWith('ENC:')) return cipherText; // Tương thích dữ liệu cũ chưa mã hóa
       try {
         const rawCipher = cipherText.substring(4);
         const bytes = CryptoJS.AES.decrypt(rawCipher, secretKey);
         const original = bytes.toString(CryptoJS.enc.Utf8);
-        return original || '🔒 [Dữ liệu bị khóa do khác mật khẩu]';
+        return original || dict.err_wrong_key;
       } catch (e) {
-        return '🔒 [Không thể giải mã]';
+        return dict.err_decrypt;
       }
     }
 
     function switchAuthTab(mode) {
       authMode = mode;
+      const dict = I18N[currentLang] || I18N.vi;
       document.getElementById('auth-msg').innerText = '';
       if (mode === 'login') {
         document.getElementById('tab-login').className = 'w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600';
         document.getElementById('tab-register').className = 'w-1/2 py-2 text-sm font-semibold text-slate-400';
         document.getElementById('name-field').classList.add('hidden');
         document.getElementById('forgot-link').classList.remove('hidden');
-        document.getElementById('auth-btn').innerText = 'Đăng nhập';
+        document.getElementById('auth-btn').innerText = dict.btn_login;
       } else {
         document.getElementById('tab-register').className = 'w-1/2 py-2 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600';
         document.getElementById('tab-login').className = 'w-1/2 py-2 text-sm font-semibold text-slate-400';
         document.getElementById('name-field').classList.remove('hidden');
         document.getElementById('forgot-link').classList.add('hidden');
-        document.getElementById('auth-btn').innerText = 'Tạo tài khoản dùng thử (7 ngày)';
+        document.getElementById('auth-btn').innerText = dict.btn_register;
       }
     }
 
@@ -204,19 +462,21 @@
 
     async function handleAuth(e) {
       e.preventDefault();
+      const dict = I18N[currentLang] || I18N.vi;
       const btn = document.getElementById('auth-btn');
       const msg = document.getElementById('auth-msg');
       const rawPassword = document.getElementById('password').value;
 
       btn.disabled = true;
-      btn.innerText = 'Đang xác thực...';
+      btn.innerText = dict.btn_authenticating;
       msg.innerText = '';
 
       const payload = {
         action: authMode,
         email: document.getElementById('email').value,
         password: rawPassword,
-        fullName: document.getElementById('fullName').value
+        fullName: document.getElementById('fullName').value,
+        lang: currentLang
       };
 
       try {
@@ -224,6 +484,12 @@
         if (res.status === 'success') {
           currentUser = res.user;
           secretKey = rawPassword; // Lưu chìa khóa giải mã trong phiên làm việc hiện tại
+          if (currentUser.lang && I18N[currentUser.lang]) {
+            currentLang = currentUser.lang;
+            localStorage.setItem('memo_lang', currentLang);
+            document.getElementById('lang-selector').value = currentLang;
+            applyTranslations();
+          }
           sessionStorage.setItem('memo_user', JSON.stringify(currentUser));
           sessionStorage.setItem('memo_key', secretKey);
           showApp();
@@ -232,34 +498,37 @@
           msg.innerText = res.message;
         }
       } catch (err) {
-        msg.innerText = 'Lỗi kết nối máy chủ!';
+        msg.innerText = dict.err_conn;
       } finally {
         btn.disabled = false;
-        btn.innerText = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản dùng thử (7 ngày)';
+        const latestDict = I18N[currentLang] || I18N.vi;
+        btn.innerText = authMode === 'login' ? latestDict.btn_login : latestDict.btn_register;
       }
     }
 
     async function requestOTP() {
+      const dict = I18N[currentLang] || I18N.vi;
       const email = document.getElementById('reset-email').value;
       const msg = document.getElementById('auth-msg');
       const btn = document.getElementById('send-otp-btn');
-      if (!email) { msg.innerText = 'Vui lòng nhập email!'; return; }
+      if (!email) { msg.innerText = dict.err_enter_email; return; }
 
       btn.disabled = true;
-      btn.innerText = 'Đang gửi...';
+      btn.innerText = dict.btn_sending;
       const res = await callAPI({ action: 'requestReset', email });
       msg.className = res.status === 'success' ? 'text-center text-xs text-emerald-600 mt-4' : 'text-center text-xs text-red-500 mt-4';
       msg.innerText = res.message;
       btn.disabled = false;
-      btn.innerText = 'Gửi mã OTP';
+      btn.innerText = dict.btn_send_otp;
     }
 
     async function submitNewPassword(e) {
       e.preventDefault();
+      const dict = I18N[currentLang] || I18N.vi;
       const btn = document.getElementById('reset-btn');
       const msg = document.getElementById('auth-msg');
       btn.disabled = true;
-      btn.innerText = 'Đang cập nhật...';
+      btn.innerText = dict.btn_updating;
 
       const res = await callAPI({
         action: 'resetPassword',
@@ -276,7 +545,7 @@
         msg.innerText = res.message;
       }
       btn.disabled = false;
-      btn.innerText = 'Xác nhận tạo mật khẩu mới';
+      btn.innerText = dict.btn_confirm_reset;
     }
 
     function showApp() {
@@ -295,22 +564,24 @@
     }
 
     async function loadEvents() {
+      const dict = I18N[currentLang] || I18N.vi;
       const listEl = document.getElementById('events-list');
-      listEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Đang tải và giải mã dữ liệu...</p>';
+      listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">${dict.loading}</p>`;
       const res = await callAPI({ action: 'getEvents', email: currentUser.email });
       if (res.status === 'success') {
         // Giải mã dữ liệu ngay tại trình duyệt của khách
-        const decryptedEvents = res.events.map(ev => ({
+        cachedEvents = res.events.map(ev => ({
           ...ev,
           title: decryptText(ev.title),
           note: decryptText(ev.note)
         }));
-        document.getElementById('evt-count').innerText = decryptedEvents.length;
-        renderEvents(decryptedEvents);
+        document.getElementById('evt-count').innerText = cachedEvents.length;
+        renderEvents(cachedEvents);
       }
     }
 
     function calculateCountdown(dateStr, isYearly) {
+      const dict = I18N[currentLang] || I18N.vi;
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -321,43 +592,51 @@
         target.setFullYear(today.getFullYear());
         if (target < today) target.setFullYear(today.getFullYear() + 1);
         const years = target.getFullYear() - y;
-        if (years > 0) milestone = `Mốc ${years} năm`;
+        if (years > 0) milestone = dict.milestone(years);
       }
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
       return { diffDays, milestone };
     }
 
     function renderEvents(events) {
+      const dict = I18N[currentLang] || I18N.vi;
       const listEl = document.getElementById('events-list');
       if (events.length === 0) {
-        listEl.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Chưa có sự kiện nào. Dữ liệu của bạn được bảo vệ bằng mã hóa AES-256!</div>';
+        listEl.innerHTML = `<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">${dict.empty_list}</div>`;
         return;
       }
+
+      const catMap = {
+        'Sinh nhật': dict.cat_bday, 'Birthday': dict.cat_bday,
+        'Kỷ niệm': dict.cat_anni, 'Anniversary': dict.cat_anni,
+        'Công việc': dict.cat_work, 'Work': dict.cat_work,
+        'Khác': dict.cat_other, 'Other': dict.cat_other
+      };
 
       const enriched = events.map(ev => ({ ...ev, ...calculateCountdown(ev.eventDate, ev.isYearly) }));
       enriched.sort((a, b) => a.diffDays - b.diffDays);
 
       listEl.innerHTML = enriched.map(ev => {
         let badge = '';
-        if (ev.diffDays === 0) badge = '<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">Hôm nay!</span>';
-        else if (ev.diffDays === 1) badge = '<span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">Ngày mai</span>';
-        else if (ev.diffDays > 1) badge = `<span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-full">Còn ${ev.diffDays} ngày</span>`;
-        else badge = '<span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-full">Đã qua</span>';
+        if (ev.diffDays === 0) badge = `<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">${dict.today}</span>`;
+        else if (ev.diffDays === 1) badge = `<span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">${dict.tomorrow}</span>`;
+        else if (ev.diffDays > 1) badge = `<span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-full">${dict.days_left(ev.diffDays)}</span>`;
+        else badge = `<span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-full">${dict.passed}</span>`;
 
         return `
           <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex justify-between items-start gap-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${ev.category}</span>
+                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${catMap[ev.category] || ev.category}</span>
                 <h4 class="font-bold text-slate-800">${ev.title}</h4>
                 ${ev.milestone ? `<span class="text-xs text-slate-500">(${ev.milestone})</span>` : ''}
               </div>
-              <p class="text-xs text-slate-500 mt-1">Ngày gốc: ${ev.eventDate.split('-').reverse().join('/')} ${ev.isYearly ? '• Lặp hàng năm' : ''}</p>
+              <p class="text-xs text-slate-500 mt-1">${dict.orig_date}: ${ev.eventDate.split('-').reverse().join('/')} ${ev.isYearly ? `• ${dict.yearly_tag}` : ''}</p>
               ${ev.note ? `<p class="text-xs text-slate-600 mt-2 bg-slate-50 p-2 rounded border border-slate-100">📝 ${ev.note}</p>` : ''}
             </div>
             <div class="flex flex-col items-end gap-2 shrink-0">
               ${badge}
-              <button onclick="deleteEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-red-500">Xóa</button>
+              <button onclick="deleteEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-red-500">${dict.delete}</button>
             </div>
           </div>
         `;
@@ -366,9 +645,10 @@
 
     async function addEvent(e) {
       e.preventDefault();
+      const dict = I18N[currentLang] || I18N.vi;
       const btn = document.getElementById('add-btn');
       btn.disabled = true;
-      btn.innerText = 'Đang mã hóa & lưu...';
+      btn.innerText = dict.btn_saving;
 
       // Mã hóa Title và Note ngay tại trình duyệt trước khi gửi lên Google Sheet
       const encryptedTitle = encryptText(document.getElementById('evt-title').value);
@@ -390,11 +670,12 @@
         loadEvents();
       }
       btn.disabled = false;
-      btn.innerText = 'Mã hóa & Lưu lịch nhắc';
+      btn.innerText = dict.btn_save;
     }
 
     async function deleteEvent(id) {
-      if (!confirm('Bạn chắc chắn muốn xóa sự kiện này?')) return;
+      const dict = I18N[currentLang] || I18N.vi;
+      if (!confirm(dict.confirm_del)) return;
       const res = await callAPI({ action: 'deleteEvent', email: currentUser.email, id });
       if (res.status === 'success') loadEvents();
     }
