@@ -82,9 +82,9 @@
       </div>
 
       <p id="auth-msg" class="text-center text-xs text-red-500 mt-4"></p>
-      
+
       <div class="mt-6 pt-4 border-t border-slate-100 text-center">
-        <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="text-xs text-slate-400 hover:text-indigo-600 underline">
+        <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="privacy-link text-xs text-slate-400 hover:text-indigo-600 underline">
           Chính sách quyền riêng tư & Bảo mật dữ liệu
         </a>
       </div>
@@ -110,8 +110,8 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 h-fit">
-        <h3 data-i18n="add_title" class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện bảo mật</h3>
-        <form onsubmit="addEvent(event)" class="space-y-3">
+        <h3 id="form-title" data-i18n="add_title" class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider">Thêm sự kiện bảo mật</h3>
+        <form id="event-form" onsubmit="addEvent(event)" class="space-y-3">
           <div>
             <label data-i18n="evt_name" class="block text-xs font-medium text-slate-600 mb-1">Tên sự kiện / Người thân</label>
             <input type="text" id="evt-title" required data-i18n-placeholder="ph_evt_title" placeholder="VD: Sinh nhật Ba, Ngày cưới..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
@@ -138,6 +138,7 @@
             <textarea id="evt-note" rows="2" data-i18n-placeholder="ph_evt_note" placeholder="Chỉ bạn mới đọc được nội dung này..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
           </div>
           <button type="submit" id="add-btn" data-i18n="btn_save" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition">Mã hóa & Lưu lịch nhắc</button>
+          <button type="button" id="cancel-edit-btn" onclick="cancelEdit()" data-i18n="btn_cancel_edit" class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium py-2 rounded-lg text-sm transition">Hủy chỉnh sửa</button>
         </form>
       </div>
 
@@ -154,7 +155,7 @@
 
     <footer class="mt-10 pt-4 border-t border-slate-200 text-center text-xs text-slate-400">
       © 2026 MemoRemind • 
-      <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="hover:text-indigo-600 underline">
+      <a href="privacy.html" target="_blank" data-i18n="privacy_link" class="privacy-link hover:text-indigo-600 underline">
         Chính sách quyền riêng tư & Bảo mật dữ liệu
       </a>
     </footer>
@@ -183,7 +184,7 @@
         btn_back: '← Quay lại đăng nhập',
         hello: 'Xin chào', aes_badge: '🔒 Đã mã hóa AES-256',
         plan: 'Gói', expiry: 'Hạn dùng', logout: 'Đăng xuất',
-        add_title: 'Thêm sự kiện bảo mật',
+        add_title: 'Thêm sự kiện bảo mật', edit_title: 'Chỉnh sửa sự kiện',
         evt_name: 'Tên sự kiện / Người thân', ph_evt_title: 'VD: Sinh nhật Ba, Ngày cưới...',
         evt_cat: 'Phân loại',
         cat_bday: '🎂 Sinh nhật', cat_anni: '❤️ Kỷ niệm', cat_work: '💼 Công việc / Hợp đồng', cat_other: '📌 Khác',
@@ -191,14 +192,17 @@
         evt_yearly: 'Lặp lại hàng năm (Tự tính tuổi/số năm)',
         evt_note: 'Ghi chú bí mật', ph_evt_note: 'Chỉ bạn mới đọc được nội dung này...',
         btn_save: 'Mã hóa & Lưu lịch nhắc', btn_saving: 'Đang mã hóa & lưu...',
+        btn_save_edit: 'Lưu cập nhật (Mã hóa)', btn_cancel_edit: 'Hủy chỉnh sửa',
         list_title: 'Danh sách sự kiện', btn_refresh: '↻ Làm mới',
         loading: 'Đang tải và giải mã dữ liệu...',
         empty_list: 'Chưa có sự kiện nào. Dữ liệu của bạn được bảo vệ bằng mã hóa AES-256!',
         today: 'Hôm nay!', tomorrow: 'Ngày mai', days_left: (d) => `Còn ${d} ngày`, passed: 'Đã qua',
-        milestone: (y) => `Mốc ${y} năm`, orig_date: 'Ngày gốc', yearly_tag: 'Lặp hàng năm', delete: 'Xóa',
+        milestone: (y) => `Mốc ${y} năm`, orig_date: 'Ngày gốc', yearly_tag: 'Lặp hàng năm',
+        edit: 'Sửa', delete: 'Xóa',
         confirm_del: 'Bạn chắc chắn muốn xóa sự kiện này?',
         err_wrong_key: '🔒 [Dữ liệu bị khóa do khác mật khẩu]', err_decrypt: '🔒 [Không thể giải mã]',
         saved_ok: 'Đã mã hóa & lưu vào file dữ liệu riêng của bạn!',
+        updated_ok: 'Đã mã hóa & cập nhật sự kiện!',
         privacy_link: 'Chính sách quyền riêng tư & Bảo mật dữ liệu'
       },
       en: {
@@ -220,7 +224,7 @@
         btn_back: '← Back to Sign In',
         hello: 'Hello', aes_badge: '🔒 AES-256 Encrypted',
         plan: 'Plan', expiry: 'Expires', logout: 'Logout',
-        add_title: 'Add Encrypted Event',
+        add_title: 'Add Encrypted Event', edit_title: 'Edit Event',
         evt_name: 'Event / Person Name', ph_evt_title: 'e.g. Dad’s Birthday, Anniversary...',
         evt_cat: 'Category',
         cat_bday: '🎂 Birthday', cat_anni: '❤️ Anniversary', cat_work: '💼 Work / Contract', cat_other: '📌 Other',
@@ -228,14 +232,17 @@
         evt_yearly: 'Repeat yearly (Auto-calculate age/years)',
         evt_note: 'Secret Note', ph_evt_note: 'Only you can read this content...',
         btn_save: 'Encrypt & Save Reminder', btn_saving: 'Encrypting & saving...',
+        btn_save_edit: 'Save Changes (Encrypted)', btn_cancel_edit: 'Cancel Edit',
         list_title: 'Event List', btn_refresh: '↻ Refresh',
         loading: 'Loading and decrypting data...',
         empty_list: 'No events yet. Your data is protected with AES-256 encryption!',
         today: 'Today!', tomorrow: 'Tomorrow', days_left: (d) => `In ${d} days`, passed: 'Passed',
-        milestone: (y) => `${y} yrs`, orig_date: 'Date', yearly_tag: 'Yearly', delete: 'Delete',
+        milestone: (y) => `${y} yrs`, orig_date: 'Date', yearly_tag: 'Yearly',
+        edit: 'Edit', delete: 'Delete',
         confirm_del: 'Are you sure you want to delete this event?',
         err_wrong_key: '🔒 [Locked: Different password]', err_decrypt: '🔒 [Unable to decrypt]',
         saved_ok: 'Encrypted & saved to your private data file!',
+        updated_ok: 'Encrypted & updated successfully!',
         privacy_link: 'Privacy Policy & Data Security'
       },
       fr: {
@@ -257,7 +264,7 @@
         btn_back: '← Retour à la connexion',
         hello: 'Bonjour', aes_badge: '🔒 Chiffré AES-256',
         plan: 'Forfait', expiry: 'Expire le', logout: 'Déconnexion',
-        add_title: 'Ajouter un événement sécurisé',
+        add_title: 'Ajouter un événement sécurisé', edit_title: 'Modifier l’événement',
         evt_name: 'Nom de l’événement / Proche', ph_evt_title: 'ex. Anniversaire Papa, Mariage...',
         evt_cat: 'Catégorie',
         cat_bday: '🎂 Anniversaire', cat_anni: '❤️ Commémoration', cat_work: '💼 Travail / Contrat', cat_other: '📌 Autre',
@@ -265,14 +272,17 @@
         evt_yearly: 'Répéter chaque année (Calcul auto des années)',
         evt_note: 'Note secrète', ph_evt_note: 'Vous seul pouvez lire ce contenu...',
         btn_save: 'Chiffrer et enregistrer', btn_saving: 'Chiffrement...',
+        btn_save_edit: 'Enregistrer les modifications', btn_cancel_edit: 'Annuler',
         list_title: 'Liste des événements', btn_refresh: '↻ Actualiser',
         loading: 'Chargement et déchiffrement...',
         empty_list: 'Aucun événement. Vos données sont protégées par chiffrement AES-256 !',
         today: 'Aujourd’hui !', tomorrow: 'Demain', days_left: (d) => `Dans ${d} j`, passed: 'Passé',
-        milestone: (y) => `${y} ans`, orig_date: 'Date', yearly_tag: 'Annuel', delete: 'Supprimer',
+        milestone: (y) => `${y} ans`, orig_date: 'Date', yearly_tag: 'Annuel',
+        edit: 'Modifier', delete: 'Supprimer',
         confirm_del: 'Voulez-vous vraiment supprimer cet événement ?',
         err_wrong_key: '🔒 [Verrouillé : Mot de passe différent]', err_decrypt: '🔒 [Déchiffrement impossible]',
         saved_ok: 'Chiffré et enregistré dans votre fichier privé !',
+        updated_ok: 'Événement chiffré et mis à jour !',
         privacy_link: 'Politique de confidentialité et sécurité'
       },
       zh: {
@@ -294,7 +304,7 @@
         btn_back: '← 返回登录',
         hello: '您好', aes_badge: '🔒 已启用 AES-256 加密',
         plan: '套餐', expiry: '有效期至', logout: '退出登录',
-        add_title: '添加加密日程',
+        add_title: '添加加密日程', edit_title: '编辑日程',
         evt_name: '日程 / 亲友名称', ph_evt_title: '例如：爸爸生日、结婚纪念日...',
         evt_cat: '分类',
         cat_bday: '🎂 生日', cat_anni: '❤️ 纪念日', cat_work: '💼 工作 / 合同', cat_other: '📌 其他',
@@ -302,14 +312,17 @@
         evt_yearly: '每年重复（自动计算年龄/周年）',
         evt_note: '私密备注', ph_evt_note: '仅您本人可查看此内容...',
         btn_save: '加密并保存提醒', btn_saving: '正在加密保存...',
+        btn_save_edit: '保存修改（加密）', btn_cancel_edit: '取消编辑',
         list_title: '日程列表', btn_refresh: '↻ 刷新',
         loading: '正在加载并解密数据...',
         empty_list: '暂无日程记录。您的数据受 AES-256 加密保护！',
         today: '就是今天！', tomorrow: '明天', days_left: (d) => `还有 ${d} 天`, passed: '已过',
-        milestone: (y) => `第 ${y} 年`, orig_date: '日期', yearly_tag: '每年重复', delete: '删除',
+        milestone: (y) => `第 ${y} 年`, orig_date: '日期', yearly_tag: '每年重复',
+        edit: '编辑', delete: '删除',
         confirm_del: '确定要删除此日程吗？',
         err_wrong_key: '🔒 [已锁定：密码不匹配]', err_decrypt: '🔒 [无法解密]',
         saved_ok: '已加密并保存至您的私人数据文件！',
+        updated_ok: '已加密并更新日程！',
         privacy_link: '隐私政策与数据安全'
       },
       ko: {
@@ -331,7 +344,7 @@
         btn_back: '← 로그인으로 돌아가기',
         hello: '안녕하세요', aes_badge: '🔒 AES-256 암호화됨',
         plan: '요금제', expiry: '만료일', logout: '로그아웃',
-        add_title: '보안 일정 추가',
+        add_title: '보안 일정 추가', edit_title: '일정 수정',
         evt_name: '일정 / 기념일 이름', ph_evt_title: '예: 아버지 생신, 결혼기념일...',
         evt_cat: '분류',
         cat_bday: '🎂 생일', cat_anni: '❤️ 기념일', cat_work: '💼 업무 / 계약', cat_other: '📌 기타',
@@ -339,14 +352,17 @@
         evt_yearly: '매년 반복 (나이/주년 자동 계산)',
         evt_note: '비밀 메모', ph_evt_note: '본인만 이 내용을 읽을 수 있습니다...',
         btn_save: '암호화 및 저장', btn_saving: '암호화 및 저장 중...',
+        btn_save_edit: '수정 내용 저장 (암호화)', btn_cancel_edit: '수정 취소',
         list_title: '일정 목록', btn_refresh: '↻ 새로고침',
         loading: '데이터 로드 및 복호화 중...',
         empty_list: '등록된 일정이 없습니다. 데이터는 AES-256 암호화로 보호됩니다!',
         today: '오늘!', tomorrow: '내일', days_left: (d) => `${d}일 남음`, passed: '지남',
-        milestone: (y) => `${y}주년/세`, orig_date: '날짜', yearly_tag: '매년', delete: '삭제',
+        milestone: (y) => `${y}주년/세`, orig_date: '날짜', yearly_tag: '매년',
+        edit: '수정', delete: '삭제',
         confirm_del: '이 일정을 삭제하시겠습니까?',
         err_wrong_key: '🔒 [잠김: 비밀번호 불일치]', err_decrypt: '🔒 [복호화 불가]',
         saved_ok: '암호화되어 개인 데이터 파일에 저장되었습니다!',
+        updated_ok: '암호화되어 일정이 수정되었습니다!',
         privacy_link: '개인정보 처리방침 및 데이터 보안'
       },
       ja: {
@@ -368,7 +384,7 @@
         btn_back: '← ログインに戻る',
         hello: 'こんにちは', aes_badge: '🔒 AES-256 暗号化済み',
         plan: 'プラン', expiry: '有効期限', logout: 'ログアウト',
-        add_title: '暗号化イベントを追加',
+        add_title: '暗号化イベントを追加', edit_title: 'イベントを編集',
         evt_name: 'イベント名 / 大切な人', ph_evt_title: '例：父の誕生日、結婚記念日...',
         evt_cat: 'カテゴリー',
         cat_bday: '🎂 誕生日', cat_anni: '❤️ 記念日', cat_work: '💼 仕事 / 契約', cat_other: '📌 その他',
@@ -376,23 +392,27 @@
         evt_yearly: '毎年繰り返す（年齢・周年を自動計算）',
         evt_note: '秘密のメモ', ph_evt_note: 'この内容はあなただけが読めます...',
         btn_save: '暗号化して保存', btn_saving: '暗号化して保存中...',
+        btn_save_edit: '変更を保存（暗号化）', btn_cancel_edit: '編集をキャンセル',
         list_title: 'イベント一覧', btn_refresh: '↻ 更新',
         loading: 'データを読み込み・復号中...',
         empty_list: 'イベントはまだありません。データはAES-256暗号化で保護されています！',
         today: '今日！', tomorrow: '明日', days_left: (d) => `あと${d}日`, passed: '終了',
-        milestone: (y) => `${y}周年/歳`, orig_date: '日付', yearly_tag: '毎年', delete: '削除',
+        milestone: (y) => `${y}周年/歳`, orig_date: '日付', yearly_tag: '毎年',
+        edit: '編集', delete: '削除',
         confirm_del: 'このイベントを削除してもよろしいですか？',
         err_wrong_key: '🔒 [ロック中：パスワード不一致]', err_decrypt: '🔒 [復号できません]',
         saved_ok: '暗号化して個人データファイルに保存しました！',
+        updated_ok: '暗号化してイベントを更新しました！',
         privacy_link: 'プライバシーポリシーとデータ保護'
       }
     };
 
-    let currentLang = localStorage.getItem('memo_lang') || 'vi';
+    let currentLang = localStorage.getItem('memo_lang') || localStorage.getItem('memoremind_lang') || 'vi';
     let authMode = 'login';
     let currentUser = JSON.parse(sessionStorage.getItem('memo_user')) || null;
     let secretKey = sessionStorage.getItem('memo_key') || null;
     let cachedEvents = [];
+    let editingEventId = null;
 
     document.getElementById('lang-selector').value = currentLang;
     applyTranslations();
@@ -405,7 +425,7 @@
       applyTranslations();
       if (cachedEvents.length > 0) renderEvents(cachedEvents);
       if (currentUser) {
-        callAPI({ action: 'updateLang', email: currentUser.email, lang });
+        callAPI({ action: 'updateLang', email: currentUser.email, lang }).catch(() => {});
       }
     }
 
@@ -422,7 +442,20 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (typeof dict[key] === 'string') el.placeholder = dict[key];
       });
+      document.querySelectorAll('.privacy-link').forEach(el => {
+        el.href = `privacy.html?lang=${encodeURIComponent(currentLang)}`;
+      });
+
       document.getElementById('auth-btn').innerText = authMode === 'login' ? dict.btn_login : dict.btn_register;
+      const formTitle = document.getElementById('form-title');
+      const addBtn = document.getElementById('add-btn');
+      if (editingEventId) {
+        if (formTitle) formTitle.innerText = dict.edit_title;
+        if (addBtn) addBtn.innerText = dict.btn_save_edit;
+      } else {
+        if (formTitle) formTitle.innerText = dict.add_title;
+        if (addBtn) addBtn.innerText = dict.btn_save;
+      }
     }
 
     function encryptText(plainText) {
@@ -538,11 +571,17 @@
 
       btn.disabled = true;
       btn.innerText = dict.btn_sending;
-      const res = await callAPI({ action: 'requestReset', email });
-      msg.className = res.status === 'success' ? 'text-center text-xs text-emerald-600 mt-4' : 'text-center text-xs text-red-500 mt-4';
-      msg.innerText = res.message;
-      btn.disabled = false;
-      btn.innerText = dict.btn_send_otp;
+      try {
+        const res = await callAPI({ action: 'requestReset', email });
+        msg.className = res.status === 'success' ? 'text-center text-xs text-emerald-600 mt-4' : 'text-center text-xs text-red-500 mt-4';
+        msg.innerText = res.message;
+      } catch (err) {
+        msg.className = 'text-center text-xs text-red-500 mt-4';
+        msg.innerText = dict.err_conn;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = dict.btn_send_otp;
+      }
     }
 
     async function submitNewPassword(e) {
@@ -553,22 +592,28 @@
       btn.disabled = true;
       btn.innerText = dict.btn_updating;
 
-      const res = await callAPI({
-        action: 'resetPassword',
-        email: document.getElementById('reset-email').value,
-        otp: document.getElementById('reset-otp').value,
-        newPassword: document.getElementById('reset-new-pass').value
-      });
+      try {
+        const res = await callAPI({
+          action: 'resetPassword',
+          email: document.getElementById('reset-email').value,
+          otp: document.getElementById('reset-otp').value,
+          newPassword: document.getElementById('reset-new-pass').value
+        });
 
-      if (res.status === 'success') {
-        alert(res.message);
-        hideResetBox();
-      } else {
+        if (res.status === 'success') {
+          alert(res.message);
+          hideResetBox();
+        } else {
+          msg.className = 'text-center text-xs text-red-500 mt-4';
+          msg.innerText = res.message;
+        }
+      } catch (err) {
         msg.className = 'text-center text-xs text-red-500 mt-4';
-        msg.innerText = res.message;
+        msg.innerText = dict.err_conn;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = dict.btn_confirm_reset;
       }
-      btn.disabled = false;
-      btn.innerText = dict.btn_confirm_reset;
     }
 
     function showApp() {
@@ -590,15 +635,21 @@
       const dict = I18N[currentLang] || I18N.vi;
       const listEl = document.getElementById('events-list');
       listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">${dict.loading}</p>`;
-      const res = await callAPI({ action: 'getEvents', email: currentUser.email });
-      if (res.status === 'success') {
-        cachedEvents = res.events.map(ev => ({
-          ...ev,
-          title: decryptText(ev.title),
-          note: decryptText(ev.note)
-        }));
-        document.getElementById('evt-count').innerText = cachedEvents.length;
-        renderEvents(cachedEvents);
+      try {
+        const res = await callAPI({ action: 'getEvents', email: currentUser.email });
+        if (res.status === 'success') {
+          cachedEvents = res.events.map(ev => ({
+            ...ev,
+            title: decryptText(ev.title),
+            note: decryptText(ev.note)
+          }));
+          document.getElementById('evt-count').innerText = cachedEvents.length;
+          renderEvents(cachedEvents);
+        } else {
+          listEl.innerHTML = `<div class="bg-white p-6 rounded-xl border border-red-200 text-center text-sm text-red-500">${res.message}</div>`;
+        }
+      } catch (err) {
+        listEl.innerHTML = `<div class="bg-white p-6 rounded-xl border border-red-200 text-center text-sm text-red-500">${dict.err_conn}</div>`;
       }
     }
 
@@ -658,11 +709,44 @@
             </div>
             <div class="flex flex-col items-end gap-2 shrink-0">
               ${badge}
-              <button onclick="deleteEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-red-500">${dict.delete}</button>
+              <div class="flex items-center gap-3">
+                <button onclick="startEditEvent('${ev.id}')" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">${dict.edit}</button>
+                <button onclick="deleteEvent('${ev.id}')" class="text-xs text-slate-400 hover:text-red-500">${dict.delete}</button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function startEditEvent(id) {
+      const ev = cachedEvents.find(item => item.id === id);
+      if (!ev) return;
+
+      const dict = I18N[currentLang] || I18N.vi;
+      editingEventId = id;
+      document.getElementById('evt-title').value = ev.title;
+      document.getElementById('evt-category').value = ev.category;
+      document.getElementById('evt-date').value = ev.eventDate;
+      document.getElementById('evt-yearly').checked = ev.isYearly;
+      document.getElementById('evt-note').value = ev.note || '';
+
+      document.getElementById('form-title').innerText = dict.edit_title;
+      document.getElementById('add-btn').innerText = dict.btn_save_edit;
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      document.getElementById('evt-title').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingEventId = null;
+      const dict = I18N[currentLang] || I18N.vi;
+      document.getElementById('event-form').reset();
+      document.getElementById('evt-yearly').checked = true;
+      document.getElementById('form-title').innerText = dict.add_title;
+      document.getElementById('add-btn').innerText = dict.btn_save;
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
 
     async function addEvent(e) {
@@ -675,33 +759,50 @@
       const encryptedTitle = encryptText(document.getElementById('evt-title').value);
       const encryptedNote = encryptText(document.getElementById('evt-note').value);
 
-      const res = await callAPI({
-        action: 'addEvent',
+      const isEditing = Boolean(editingEventId);
+      const payload = {
+        action: isEditing ? 'updateEvent' : 'addEvent',
         email: currentUser.email,
         title: encryptedTitle,
         category: document.getElementById('evt-category').value,
         eventDate: document.getElementById('evt-date').value,
         isYearly: document.getElementById('evt-yearly').checked,
         note: encryptedNote
-      });
+      };
+      if (isEditing) payload.id = editingEventId;
 
-      if (res.status === 'success') {
-        alert(dict.saved_ok);
-        e.target.reset();
-        document.getElementById('evt-yearly').checked = true;
-        loadEvents();
-      } else {
-        alert(res.message);
+      try {
+        const res = await callAPI(payload);
+        if (res.status === 'success') {
+          alert(isEditing ? dict.updated_ok : dict.saved_ok);
+          cancelEdit();
+          loadEvents();
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        alert(dict.err_conn);
+      } finally {
+        btn.disabled = false;
+        const latestDict = I18N[currentLang] || I18N.vi;
+        btn.innerText = editingEventId ? latestDict.btn_save_edit : latestDict.btn_save;
       }
-      btn.disabled = false;
-      btn.innerText = dict.btn_save;
     }
 
     async function deleteEvent(id) {
       const dict = I18N[currentLang] || I18N.vi;
       if (!confirm(dict.confirm_del)) return;
-      const res = await callAPI({ action: 'deleteEvent', email: currentUser.email, id });
-      if (res.status === 'success') loadEvents();
+      try {
+        const res = await callAPI({ action: 'deleteEvent', email: currentUser.email, id });
+        if (res.status === 'success') {
+          if (editingEventId === id) cancelEdit();
+          loadEvents();
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        alert(dict.err_conn);
+      }
     }
   </script>
 </body>
